@@ -17,7 +17,7 @@ export default function AppleIcon() {
           background: colors.ink,
         }}
       >
-        <Monogram size={84} color={colors.canvas} />
+        <Monogram size={80} color={colors.canvas} />
       </div>
     ),
     size,

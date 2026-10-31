@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
-import { mailto, site } from "@/lib/site";
+import { LogoMark } from "@/components/logo-mark";
+import { mailto, services, site } from "@/lib/site";
 
 // Cached so the page stays fully static; refreshed daily so the year rolls over on its own.
 async function CurrentYear() {
@@ -8,40 +9,84 @@ async function CurrentYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
+const heading = "font-serif text-[1.375rem]";
+const link = "inline-flex min-h-10 items-center text-canvas/75 transition-colors hover:text-canvas";
+
 export function SiteFooter() {
   return (
-    <footer className="page pt-16 pb-10 sm:pt-20">
-      <div className="grid gap-10 border-t border-line pt-10 sm:grid-cols-2 sm:items-end">
-        <div>
-          <p className="font-serif text-[1.75rem] leading-none tracking-[-0.01em]">{site.name}</p>
-          <p className="mt-3 text-muted">{site.tagline}</p>
-        </div>
+    <footer className="dots on-dark bg-night text-canvas">
+      <div className="page pt-16 pb-10 md:pt-20">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div>
+            <p className="flex items-center gap-3 font-semibold tracking-[-0.02em]">
+              <LogoMark className="size-9 shrink-0 [--canvas:#1d2420] [--ink:#faf8f4]" />
+              {site.name}
+            </p>
+            <p className="mt-4 max-w-[26ch] text-canvas/75">{site.tagline}</p>
+          </div>
 
-        <nav aria-label="Footer" className="sm:justify-self-end">
-          <ul className="flex items-center gap-x-6 text-sm font-medium">
-            <li>
-              <a href={mailto} className="link inline-flex min-h-11 items-center">
-                Contact
-              </a>
-            </li>
-            {site.github && (
+          <nav aria-labelledby="footer-nav">
+            <h2 id="footer-nav" className={heading}>
+              <span aria-hidden="true">✨</span> navigation
+            </h2>
+            <ul className="mt-4">
               <li>
-                <a href={site.github} className="link inline-flex min-h-11 items-center" rel="me noopener">
-                  GitHub
+                <a href="#about" className={link}>
+                  About
                 </a>
               </li>
-            )}
-          </ul>
-        </nav>
-      </div>
+              <li>
+                <a href="#services" className={link}>
+                  Services
+                </a>
+              </li>
+            </ul>
+          </nav>
 
-      <div className="mt-12 flex flex-col gap-2 text-sm text-muted sm:flex-row sm:justify-between">
-        <p>
-          Work in progress <span aria-hidden="true">·</span> Est. {site.established}
-        </p>
-        <p>
-          © <CurrentYear /> {site.name}
-        </p>
+          <nav aria-labelledby="footer-services">
+            <h2 id="footer-services" className={heading}>
+              <span aria-hidden="true">🛠️</span> services
+            </h2>
+            <ul className="mt-4">
+              {services.map((card) => (
+                <li key={card.id}>
+                  <a href={`#${card.id}`} className={link}>
+                    {card.badge}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-labelledby="footer-contact">
+            <h2 id="footer-contact" className={heading}>
+              <span aria-hidden="true">📩</span> contact
+            </h2>
+            <ul className="mt-4">
+              <li>
+                <a href={mailto} className={link}>
+                  {site.email}
+                </a>
+              </li>
+              {site.github && (
+                <li>
+                  <a href={site.github} className={link} rel="me noopener">
+                    GitHub
+                  </a>
+                </li>
+              )}
+            </ul>
+          </nav>
+        </div>
+
+        <div className="mt-16 flex flex-col gap-2 border-t border-white/10 pt-6 text-sm text-canvas/75 sm:flex-row sm:justify-between">
+          <p>
+            © <CurrentYear /> {site.name} · Work in progress · Est. {site.established}
+          </p>
+          <p>
+            {site.signoff} <span aria-hidden="true">🛠️</span>
+          </p>
+        </div>
       </div>
     </footer>
   );

@@ -1,12 +1,23 @@
 import { ImageResponse } from "next/og";
-import { colors, loadSerifFonts, Monogram } from "@/lib/brand-image";
+import { colors, loadSansFonts, Monogram } from "@/lib/brand-image";
 import { site } from "@/lib/site";
 
 export const alt = `${site.name}: Practical software, thoughtfully built.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const fonts = await loadSerifFonts();
+const fonts = await loadSansFonts();
+
+const card = (background: string, rotate: number, top: number) => ({
+  position: "absolute" as const,
+  top,
+  width: 150,
+  height: 190,
+  borderRadius: 20,
+  background,
+  border: "1px solid rgba(28,28,26,0.08)",
+  transform: `rotate(${rotate}deg)`,
+});
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -16,28 +27,31 @@ export default function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: 72,
           background: colors.canvas,
+          backgroundImage: "radial-gradient(circle at center, rgba(28,28,26,0.13) 1.5px, transparent 2px)",
+          backgroundSize: "24px 24px",
           color: colors.ink,
-          fontFamily: "Instrument Serif",
+          fontFamily: "Roboto",
         }}
       >
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72 }}>
-          <div style={{ fontSize: 36 }}>{site.name}</div>
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 96, lineHeight: 0.98, letterSpacing: -2 }}>
-            <span>Practical software,</span>
-            <span style={{ fontStyle: "italic", color: colors.accentInk }}>thoughtfully built.</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 30, fontWeight: 600, letterSpacing: -0.6 }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 52, height: 52, borderRadius: 13, background: colors.ink }}>
+            <Monogram size={24} color={colors.canvas} />
           </div>
+          {site.name}
         </div>
-        <div
-          style={{
-            width: 330,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            background: colors.surface,
-          }}
-        >
-          <Monogram size={130} color={colors.ink} />
+
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 84, fontWeight: 600, lineHeight: 1, letterSpacing: -3.6, maxWidth: 720 }}>
+          Practical software, thoughtfully built.
+        </div>
+
+        <div style={{ position: "absolute", right: 90, top: 190, width: 330, height: 260, display: "flex" }}>
+          <div style={{ ...card(colors.butter, -7, 20), left: 0 }} />
+          <div style={{ ...card(colors.peach, 3, 50), left: 95 }} />
+          <div style={{ ...card(colors.mint, -2, 30), left: 185 }} />
         </div>
       </div>
     ),

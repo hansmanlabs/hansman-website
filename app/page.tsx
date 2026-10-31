@@ -1,9 +1,35 @@
-import { ConstructionMark } from "@/components/construction-mark";
+import type { CSSProperties } from "react";
+import { GitHubIcon, MailIcon } from "@/components/icons";
+import { Photo } from "@/components/photo";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { auditAreas, focusAreas, mailto, mailtoAudit, mailtoProject, site } from "@/lib/site";
+import { focusAreas, mailto, mailtoAudit, photos, services, site } from "@/lib/site";
 
-const grid = "grid grid-cols-4 gap-x-5 md:grid-cols-12 md:gap-x-6 lg:gap-x-8";
+const tones = {
+  charcoal: "bg-charcoal text-white on-dark",
+  sage: "bg-sage text-ink",
+  clay: "bg-clay text-white on-dark",
+  lavender: "bg-lavender",
+} as const;
+
+const audits = services.filter((card) => card.id !== "implementation");
+const followUp = services.find((card) => card.id === "implementation")!;
+
+// Resting angle and drop for each fanned audit card (desktop only).
+const fan = [
+  { "--tilt": "-4deg", "--lift": "0px" },
+  { "--tilt": "1.5deg", "--lift": "28px" },
+  { "--tilt": "-1.5deg", "--lift": "6px" },
+] as unknown as CSSProperties[];
+
+/** Decorative emoji: shown, but not read aloud. */
+function E({ children }: { children: string }) {
+  return <span aria-hidden="true">{children}</span>;
+}
+
+const eyebrow = "text-[0.9375rem] font-medium text-muted";
+const iconLink =
+  "inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-black/5";
 
 export default function Home() {
   return (
@@ -12,187 +38,231 @@ export default function Home() {
 
       <main id="main" className="flex-1">
         {/* Hero */}
-        <section aria-labelledby="hero-heading" className="page pt-14 pb-24 sm:pt-20 md:pb-32 lg:pt-28 lg:pb-40">
-          <div className={grid}>
-            <div className="col-span-4 md:col-span-12 lg:col-span-8">
-              <p className="label">
-                <span className="whitespace-nowrap">Independent software lab</span>{" "}
-                <span aria-hidden="true">·</span> <span className="whitespace-nowrap">Currently building</span>
-              </p>
+        <section aria-labelledby="hero-heading" className="relative isolate">
+          <div className="glow absolute inset-x-0 -top-24 -z-10 h-[46rem]" aria-hidden="true" />
+          <div className="page grid items-center gap-12 pt-12 pb-20 sm:pt-16 md:pb-28 lg:grid-cols-12 lg:gap-10 lg:pt-20">
+            <div className="lg:col-span-7">
               <h1
                 id="hero-heading"
-                className="mt-7 font-serif text-display text-balance sm:mt-9"
+                className="font-serif text-[clamp(2.375rem,1.7rem+2.9vw,4rem)] leading-[1.08] tracking-[-0.02em] text-balance"
               >
-                Practical software, <em className="block text-accent-ink">thoughtfully built.</em>
+                <E>👋</E> Hi there! <span className="font-semibold">We’re {site.name}.</span>
               </h1>
-            </div>
+              <p className="mt-6 max-w-[34ch] text-[clamp(1.1875rem,1.05rem+0.6vw,1.5rem)] leading-snug text-pretty">
+                We’re a small <E>✨</E> software lab, <E>🔍</E> website and app auditors, and <E>🛠️</E> builders of
+                practical tools.
+              </p>
+              <p className="mt-5 max-w-[50ch] text-pretty text-muted">
+                Good tools should make life simpler, not more complicated. We help businesses make their websites and
+                apps safer, easier to use, and better at converting.
+              </p>
 
-            <div className="col-span-4 mt-10 md:col-span-7 md:mt-14 lg:col-span-5 lg:col-start-3 lg:mt-16">
-              <p className="max-w-[24ch] font-serif text-lede text-pretty">
-                Good tools should make life simpler, not more complicated.
-              </p>
-              <p className="mt-6 max-w-[46ch] text-pretty">
-                {site.name} is an independent software lab. We build practical tools of our own, and we help
-                businesses make their websites and apps safer, easier to use, and better at converting.
-              </p>
-              <p className="mt-10 flex flex-wrap items-baseline gap-x-6 gap-y-3">
-                <a href={mailto} className="link-ruled inline-flex min-h-11 items-center gap-2 font-medium">
-                  Get in touch <span className="arrow" aria-hidden="true">→</span>
+              <div className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-4">
+                <a href={mailtoAudit} className="btn btn-solid btn-dot">
+                  request an audit
                 </a>
-                <span className="text-sm text-muted">{site.email}</span>
+                <div className="flex items-center">
+                  <a href={mailto} className={iconLink} aria-label={`Email ${site.name}`}>
+                    <MailIcon className="size-6" />
+                  </a>
+                  {site.github && (
+                    <a href={site.github} className={iconLink} aria-label={`${site.name} on GitHub`} rel="me noopener">
+                      <GitHubIcon className="size-[1.375rem]" />
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <p className="mt-8 flex items-baseline gap-2.5 text-sm text-muted">
+                <span className="status-dot shrink-0 -translate-y-px" aria-hidden="true" />
+                <span>
+                  <span className="whitespace-nowrap">Independent software lab</span> ·{" "}
+                  <span className="whitespace-nowrap">Currently building</span> ·{" "}
+                  <span className="whitespace-nowrap">Est. {site.established}</span>
+                </span>
               </p>
             </div>
 
-            <figure className="col-span-4 mt-16 md:col-span-5 md:col-start-8 md:mt-14 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 lg:mt-1">
-              <div className="flex aspect-5/4 items-center justify-center bg-surface md:aspect-4/5">
-                <ConstructionMark className="w-[72%] overflow-visible" />
-              </div>
-              <figcaption className="label mt-4">
-                Fig. 01 <span aria-hidden="true">·</span> The mark, in construction
-              </figcaption>
-            </figure>
+            <Photo
+              slot={photos.hero}
+              priority
+              sizes="(min-width: 64rem) 30rem, calc(100vw - 2.5rem)"
+              className="aspect-4/3 rounded-[2rem] bg-white/60 ring-1 ring-black/5 sm:aspect-16/9 lg:col-span-5 lg:aspect-8/7"
+            />
           </div>
         </section>
 
-        {/* Mission */}
-        <section aria-labelledby="mission-heading" className="page">
-          <div className={`${grid} border-t border-line pt-12 pb-24 md:pt-16 md:pb-32 lg:pb-40`}>
-            <p className="label col-span-4 md:col-span-3">
-              Our approach
-            </p>
-            <div className="col-span-4 mt-8 md:col-span-9 md:mt-0 lg:col-span-9 lg:col-start-4">
-              <h2 id="mission-heading" className="max-w-[16ch] font-serif text-headline text-balance">
+        {/* About */}
+        <section id="about" aria-labelledby="about-heading" className="page scroll-mt-4 pt-4 pb-20 md:pt-8 md:pb-28">
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-6 lg:col-start-7">
+              <p className={eyebrow}>
+                <E>💡</E> about
+              </p>
+              <h2 id="about-heading" className="mt-4 max-w-[16ch] text-headline font-semibold text-balance">
                 Small ideas. Real problems. Useful solutions.
               </h2>
-
-              <div className="mt-12 grid gap-x-8 md:mt-16 lg:grid-cols-9">
-                <div className="space-y-6 lg:col-span-5">
-                  <p className="max-w-[46ch]">
-                    We believe the best products often begin with a simple question:
-                  </p>
-                  <p className="font-serif text-lede italic">
-                    “There has to be a better way to do this.”
-                  </p>
-                  <p className="max-w-[46ch]">
-                    That’s where we start. From repetitive workflows to everyday frustrations, we explore
-                    ways to make technology work better for the people using it.
-                  </p>
-                </div>
-
-                <p className="mt-14 max-w-[22ch] font-serif text-lede text-pretty before:mb-5 before:block before:h-px before:w-10 before:bg-accent md:mt-20 lg:col-span-3 lg:col-start-7 lg:mt-0 lg:self-end">
-                  Less busywork. Less friction. More room for what matters.
+              <div className="mt-8 max-w-[50ch] space-y-5">
+                <p>We believe the best products often begin with a simple question:</p>
+                <p className="font-serif text-[1.625rem] leading-snug italic">“There has to be a better way to do this.”</p>
+                <p>
+                  That’s where we start. From repetitive workflows to everyday frustrations, we explore ways to make
+                  technology work better for the people using it.
                 </p>
               </div>
+              <p className="mt-10 max-w-[24ch] font-serif text-title text-pretty">
+                Less busywork. Less friction. More room for what matters.
+              </p>
             </div>
+            <Photo
+              slot={photos.about}
+              sizes="(min-width: 64rem) 34rem, calc(100vw - 2.5rem)"
+              className="aspect-4/3 rounded-[2rem] bg-paper sm:aspect-16/9 lg:order-first lg:col-span-5 lg:row-start-1 lg:aspect-4/5"
+            />
           </div>
         </section>
 
         {/* Services */}
-        <section id="services" aria-labelledby="services-heading" className="page scroll-mt-4">
-          <div className={`${grid} border-t border-line pt-12 pb-24 md:pt-16 md:pb-32 lg:pb-40`}>
-            <p className="label col-span-4 md:col-span-3">Services</p>
-            <div className="col-span-4 mt-8 md:col-span-9 md:mt-0 lg:col-start-4">
-              <h2 id="services-heading" className="max-w-[22ch] font-serif text-headline text-balance">
-                Make what you already have work better.
-              </h2>
-              <p className="mt-8 max-w-[52ch] text-pretty">
-                We work where web development, marketing technology, and product building meet. Whether your
-                site or app was built by an agency, an in-house team, or an AI tool, we can review it, tell you
-                plainly what matters most, and help you fix it.
-              </p>
-
-              <div className="mt-16 grid gap-x-8 gap-y-8 md:mt-20 lg:grid-cols-9">
-                <div className="lg:col-span-4">
-                  <span className="text-sm text-muted tabular-nums" aria-hidden="true">01</span>
-                  <h3 className="mt-3 font-serif text-title text-balance">Website and app audits</h3>
-                  <p className="mt-5 max-w-[42ch] text-pretty">
-                    We review existing websites and apps, including AI-generated projects. You get a prioritized
-                    list of findings with clear, practical fixes, starting with what will make the biggest
-                    difference.
-                  </p>
-                </div>
-                <div className="lg:col-span-5">
-                  <ul>
-                    {auditAreas.map((area) => (
-                      <li key={area.title} className="border-t border-line py-5 first:border-t-0 first:pt-0 lg:first:pt-1">
-                        <h4 className="font-medium">{area.title}</h4>
-                        <p className="mt-1 max-w-[48ch] text-muted">{area.body}</p>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-3 border-t border-line pt-5 text-sm text-muted">
-                    <span className="font-medium text-ink">Security fundamentals review.</span> Penetration
-                    testing and compliance certification are outside the scope.
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-14 grid gap-x-8 gap-y-5 border-t border-line pt-12 md:mt-16 lg:grid-cols-9">
-                <div className="lg:col-span-4">
-                  <span className="text-sm text-muted tabular-nums" aria-hidden="true">02</span>
-                  <h3 className="mt-3 font-serif text-title text-balance">Implementation and improvements</h3>
-                </div>
-                <p className="max-w-[48ch] text-pretty lg:col-span-5 lg:pt-8">
-                  We help you act on what the audit finds: fixing issues, improving your interface and conversion
-                  flows, and connecting the tools your business depends on, such as forms, analytics, and email
-                  tools.
-                </p>
-              </div>
-
-              <p className="mt-14 flex flex-wrap items-baseline gap-x-8 gap-y-3 md:mt-16">
-                <a href={mailtoAudit} className="link-ruled inline-flex min-h-11 items-center gap-2 font-medium">
-                  Request an audit <span className="arrow" aria-hidden="true">→</span>
-                </a>
-                <a href={mailtoProject} className="link inline-flex min-h-11 items-center font-medium">
-                  Discuss your project
-                </a>
-              </p>
-            </div>
+        <section id="services" aria-labelledby="services-heading" className="page scroll-mt-4 py-20 md:py-28">
+          <div className="mx-auto max-w-[44rem] text-center">
+            <p className={eyebrow}>
+              <E>🧪</E> services
+            </p>
+            <h2 id="services-heading" className="mx-auto mt-4 max-w-[17ch] text-headline font-semibold text-balance">
+              Make what you already have work better.
+            </h2>
+            <p className="mt-6 text-lede text-pretty text-muted">
+              We work where web development, marketing technology, and product building meet. Whether your site or app
+              was built by an agency, an in-house team, or an AI tool, we can review it, tell you plainly what matters
+              most, and help you fix it.
+            </p>
+            <p className="mt-5 text-pretty text-muted">
+              Our <strong className="font-semibold text-ink">website and app audits</strong> cover the three areas
+              below, including AI-generated projects. You get a prioritized list of findings with clear, practical
+              fixes, starting with what will make the biggest difference.
+            </p>
           </div>
+
+          <ul className="fan mx-auto mt-14 grid max-w-[72rem] gap-5 md:mt-20 lg:grid-cols-3 lg:gap-7 lg:px-6">
+            {audits.map((card, i) => (
+              <li
+                key={card.id}
+                id={card.id}
+                style={fan[i]}
+                className={`scroll-mt-4 rounded-card p-3 pb-8 md:max-lg:grid md:max-lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:max-lg:items-center md:max-lg:gap-x-4 md:max-lg:pb-3 ${tones[card.tone]}`}
+              >
+                <Photo
+                  slot={photos[card.photo]}
+                  sizes="(min-width: 64rem) 24rem, (min-width: 48rem) 18rem, calc(100vw - 4rem)"
+                  className="aspect-16/10 rounded-[0.875rem] bg-current/10 md:aspect-4/3"
+                />
+                <div className="mt-6 px-3 md:max-lg:mt-0 md:max-lg:py-4">
+                  <p className="flex items-center gap-2.5 text-sm font-semibold">
+                    <span className="grid size-8 place-items-center rounded-lg bg-white text-base text-ink" aria-hidden="true">
+                      {card.emoji}
+                    </span>
+                    {card.tag}
+                  </p>
+                  <h3 className="mt-5 font-serif text-[1.75rem] leading-tight">{card.title}</h3>
+                  <p className="mt-3 font-semibold">{card.subtitle}</p>
+                  <p className="mt-2 max-w-[48ch] text-[0.9375rem] leading-relaxed">{card.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-12 flex flex-col items-center gap-5 text-center lg:mt-20">
+            <a href={mailtoAudit} className="btn btn-solid btn-dot">
+              request an audit
+            </a>
+            <p className="max-w-[60ch] text-sm text-muted">
+              <strong className="font-semibold text-ink">Security fundamentals review.</strong> Penetration testing and
+              compliance certification are outside the scope.
+            </p>
+          </div>
+
+          <article
+            id={followUp.id}
+            aria-labelledby={`${followUp.id}-title`}
+            className={`mx-auto mt-16 grid max-w-[72rem] scroll-mt-4 items-center gap-8 rounded-[2rem] p-7 sm:p-10 md:mt-24 md:grid-cols-[3fr_2fr] lg:grid-cols-2 lg:gap-12 lg:p-14 ${tones[followUp.tone]}`}
+          >
+            <div>
+              <p className="flex items-center gap-3 font-semibold">
+                <span
+                  className="grid size-10 place-items-center rounded-xl bg-white text-xl shadow-[0_1px_2px_rgb(0_0_0/0.06)]"
+                  aria-hidden="true"
+                >
+                  {followUp.emoji}
+                </span>
+                {followUp.badge}
+              </p>
+              <p className="mt-8 text-xs font-semibold tracking-[0.14em] uppercase">{followUp.tag}</p>
+              <h3
+                id={`${followUp.id}-title`}
+                className="mt-2 text-[clamp(1.75rem,1.4rem+1.4vw,2.5rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance"
+              >
+                {followUp.title}
+              </h3>
+              <p className="mt-6 text-lg font-semibold">{followUp.subtitle}</p>
+              <p className="mt-2 max-w-[46ch] text-pretty">{followUp.body}</p>
+              <a href={followUp.cta.href} className="btn btn-solid btn-dot mt-8">
+                {followUp.cta.label}
+              </a>
+            </div>
+            <Photo
+              slot={photos[followUp.photo]}
+              sizes="(min-width: 64rem) 30rem, (min-width: 48rem) 16rem, calc(100vw - 5rem)"
+              className="aspect-16/10 rounded-[1.25rem] bg-white/55 md:aspect-4/3"
+            />
+          </article>
         </section>
 
         {/* Focus areas */}
-        <section aria-labelledby="focus-heading" className="page">
-          <div className={`${grid} border-t border-line pt-12 pb-24 md:pt-16 md:pb-32 lg:pb-40`}>
-            <h2 id="focus-heading" className="label col-span-4 md:col-span-3">
-              Focus areas
+        <section aria-labelledby="focus-heading" className="page py-20 md:py-28">
+          <div className="max-w-[40rem]">
+            <p className={eyebrow}>
+              <E>🌱</E> what we’re building
+            </p>
+            <h2 id="focus-heading" className="mt-4 text-headline font-semibold text-balance">
+              Tools of our own.
             </h2>
-
-            <ol className="col-span-4 mt-8 md:col-span-9 md:mt-0 lg:col-span-9 lg:col-start-4">
-              {focusAreas.map((area, i) => (
-                <li
-                  key={area.title}
-                  className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-line py-8 first:border-t-0 first:pt-0 md:grid-cols-[3rem_1fr] md:py-10 lg:grid-cols-[3rem_5fr_4fr] lg:gap-x-8"
-                >
-                  <span className="pt-[0.4rem] text-sm text-muted tabular-nums" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="max-w-[18ch] font-serif text-title text-balance">{area.title}</h3>
-                  <p className="col-start-2 mt-4 max-w-[42ch] text-muted lg:col-start-3 lg:mt-1">{area.body}</p>
-                </li>
-              ))}
-            </ol>
+            <p className="mt-6 text-lede text-pretty text-muted">
+              Alongside client work, we’re building software around three ideas.
+            </p>
           </div>
+          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+            {focusAreas.map((area) => (
+              <li key={area.title} className="rounded-[1.75rem] bg-white/70 p-7 ring-1 ring-black/[0.06] md:p-8">
+                <span className="text-3xl" aria-hidden="true">
+                  {area.emoji}
+                </span>
+                <h3 className="mt-6 max-w-[14ch] text-[1.375rem] leading-tight font-semibold tracking-[-0.02em]">
+                  {area.title}
+                </h3>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">{area.body}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Closing */}
-        <section aria-labelledby="closing-heading" className="bg-surface">
-          <div className={`page ${grid} py-20 md:py-28 lg:py-36`}>
+        <section aria-labelledby="closing-heading" className="page pb-20 md:pb-28">
+          <div className="dots grid gap-10 rounded-[2rem] bg-paper px-7 py-14 sm:px-12 md:grid-cols-2 md:gap-16 md:py-20 lg:px-16">
             <h2
               id="closing-heading"
-              className="col-span-4 font-serif text-headline md:col-span-5 lg:col-span-5"
+              className="font-serif text-[clamp(2.5rem,1.8rem+3vw,4.25rem)] leading-[1.02] tracking-[-0.02em]"
             >
               Built with purpose.
             </h2>
-            <div className="col-span-4 mt-8 space-y-6 md:col-span-6 md:col-start-7 md:mt-2 lg:col-span-5 lg:col-start-7">
+            <div className="space-y-5 md:pt-3">
               <p className="max-w-[46ch]">
-                {site.name} started with a simple desire: to build tools that make everyday life and work a
-                little easier.
+                {site.name} started with a simple desire: to build tools that make everyday life and work a little
+                easier.
               </p>
               <p className="max-w-[46ch]">
                 We’re starting small, solving problems we encounter ourselves, and building with care.
               </p>
-              <p className="pt-6 font-serif text-lede">There’s more to come.</p>
+              <p className="pt-4 font-serif text-[1.5rem] italic">There’s more to come.</p>
               <p className="flex items-center gap-3 text-sm text-muted">
                 <span className="status-dot shrink-0" aria-hidden="true" />
                 Currently building. Check back soon.

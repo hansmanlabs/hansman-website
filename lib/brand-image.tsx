@@ -3,23 +3,24 @@ import { join } from "node:path";
 
 // Shared helpers for generated images (Open Graph card, Apple touch icon).
 export const colors = {
-  canvas: "#f7f5f0",
-  surface: "#e9e4da",
-  ink: "#262e27",
-  muted: "#62675c",
-  accent: "#b5a38a",
-  accentInk: "#7a6a52",
+  canvas: "#faf8f4",
+  paper: "#f1ece3",
+  ink: "#1c1c1a",
+  muted: "#5f5e58",
+  butter: "#f7ecc4",
+  peach: "#f8dcc8",
+  mint: "#d7e8d0",
 };
 
-export async function loadSerifFonts() {
+export async function loadSansFonts() {
   const dir = join(process.cwd(), "assets/fonts");
-  const [regular, italic] = await Promise.all([
-    readFile(join(dir, "InstrumentSerif-Regular.ttf")),
-    readFile(join(dir, "InstrumentSerif-Italic.ttf")),
+  const [regular, semibold] = await Promise.all([
+    readFile(join(dir, "Roboto-Regular.woff")),
+    readFile(join(dir, "Roboto-SemiBold.woff")),
   ]);
   return [
-    { name: "Instrument Serif", data: regular, style: "normal" as const, weight: 400 as const },
-    { name: "Instrument Serif", data: italic, style: "italic" as const, weight: 400 as const },
+    { name: "Roboto", data: regular, style: "normal" as const, weight: 400 as const },
+    { name: "Roboto", data: semibold, style: "normal" as const, weight: 600 as const },
   ];
 }
 
@@ -40,9 +41,9 @@ export function Monogram({ size, color }: { size: number; color: string }) {
   );
   return (
     <div style={{ display: "flex", position: "relative", width: size, height: size }}>
-      {block(0, 0, 16, 100)}
-      {block(84, 0, 16, 100)}
-      {block(16, 43, 68, 14)}
+      {block(0, 0, 22, 100)}
+      {block(78, 0, 22, 100)}
+      {block(10, 41, 80, 18)}
     </div>
   );
 }
