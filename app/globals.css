@@ -44,9 +44,8 @@
   --color-lavender: var(--lavender);
   --color-night: var(--night);
 
-  /* SF Pro on Apple devices, Roboto everywhere else. */
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-roboto), "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  /* SF Pro on Apple devices, Roboto everywhere else. Apple Color Emoji sits ahead of Roboto so emoji never trigger a Roboto download on Macs. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple Color Emoji", var(--font-roboto), "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 
   --text-display: clamp(2.75rem, 1.6rem + 4.9vw, 6rem);
   --text-display--line-height: 1;

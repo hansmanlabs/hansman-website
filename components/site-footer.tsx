@@ -9,7 +9,7 @@ async function CurrentYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
-const heading = "font-serif text-[1.375rem]";
+const heading = "text-lg font-semibold tracking-[-0.01em]";
 const link = "inline-flex min-h-10 items-center text-canvas/75 transition-colors hover:text-canvas";
 
 export function SiteFooter() {

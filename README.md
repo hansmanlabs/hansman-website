@@ -24,7 +24,7 @@ pnpm build && pnpm start
 - **Design tokens** (colors, type scale, spacing): `:root` and `@theme` in `app/globals.css`.
 - **Photos:** put files in `public/photos/` and set each slot's `src` in `photos` in `lib/site.ts` (the `note` on each slot says what it's for and the ideal size). Empty slots show a tinted panel; in `pnpm dev` they also show their note.
 - **Logo:** `components/logo-mark.tsx` and `app/icon.svg`. Share image and Apple icon are generated at build time from `app/opengraph-image.tsx` and `app/apple-icon.tsx`, using the vendored Roboto files in `assets/fonts` (SIL OFL).
-- **Fonts:** headings and body use the system font (SF Pro on Apple devices) with Roboto as the fallback elsewhere; Newsreader is the accent serif.
+- **Fonts:** headings and body use the system font (SF Pro on Apple devices) with Roboto as the fallback elsewhere. One typeface for the whole page.
 
 ## Deploying to Vercel
 

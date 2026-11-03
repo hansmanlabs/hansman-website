@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Roboto } from "next/font/google";
+import { Roboto } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -8,12 +8,6 @@ const roboto = Roboto({
   variable: "--font-roboto",
   subsets: ["latin"],
   preload: false,
-});
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -45,7 +39,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${roboto.variable} ${newsreader.variable} antialiased`}>
+    <html lang="en" className={`${roboto.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

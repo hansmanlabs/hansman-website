@@ -44,7 +44,7 @@ export default function Home() {
             <div className="lg:col-span-7">
               <h1
                 id="hero-heading"
-                className="font-serif text-[clamp(2.375rem,1.7rem+2.9vw,4rem)] leading-[1.08] tracking-[-0.02em] text-balance"
+                className="text-[clamp(2.375rem,1.7rem+2.9vw,4rem)] leading-[1.05] tracking-[-0.04em] text-balance"
               >
                 Hi there! <span className="font-semibold">We’re {site.name}.</span>
               </h1>
@@ -102,13 +102,13 @@ export default function Home() {
               </h2>
               <div className="mt-8 max-w-[50ch] space-y-5">
                 <p>We believe the best products often begin with a simple question:</p>
-                <p className="font-serif text-[1.625rem] leading-snug italic">“There has to be a better way to do this.”</p>
+                <p className="text-[1.5rem] leading-snug font-medium tracking-[-0.02em]">“There has to be a better way to do this.”</p>
                 <p>
                   That’s where we start. From repetitive workflows to everyday frustrations, we explore ways to make
                   technology work better for the people using it.
                 </p>
               </div>
-              <p className="mt-10 max-w-[24ch] font-serif text-title text-pretty">
+              <p className="mt-10 max-w-[24ch] text-title font-semibold tracking-[-0.025em] text-pretty">
                 Less busywork. Less friction. More room for what matters.
               </p>
             </div>
@@ -159,7 +159,7 @@ export default function Home() {
                     </span>
                     {card.tag}
                   </p>
-                  <h3 className="mt-5 font-serif text-[1.75rem] leading-tight">{card.title}</h3>
+                  <h3 className="mt-5 text-[1.625rem] leading-tight font-semibold tracking-[-0.025em]">{card.title}</h3>
                   <p className="mt-3 font-semibold">{card.subtitle}</p>
                   <p className="mt-2 max-w-[48ch] text-[0.9375rem] leading-relaxed">{card.body}</p>
                 </div>
@@ -243,7 +243,7 @@ export default function Home() {
           <div className="dots grid gap-10 rounded-[2rem] bg-paper px-7 py-14 sm:px-12 md:grid-cols-2 md:gap-16 md:py-20 lg:px-16">
             <h2
               id="closing-heading"
-              className="font-serif text-[clamp(2.5rem,1.8rem+3vw,4.25rem)] leading-[1.02] tracking-[-0.02em]"
+              className="text-[clamp(2.5rem,1.8rem+3vw,4.25rem)] leading-[1.02] font-semibold tracking-[-0.045em]"
             >
               Built with purpose.
             </h2>
@@ -255,7 +255,7 @@ export default function Home() {
               <p className="max-w-[46ch]">
                 We’re starting small, solving problems we encounter ourselves, and building with care.
               </p>
-              <p className="pt-4 font-serif text-[1.5rem] italic">There’s more to come.</p>
+              <p className="pt-4 text-[1.375rem] font-semibold tracking-[-0.02em]">There’s more to come.</p>
               <p className="flex items-center gap-3 text-sm text-muted">
                 <span className="status-dot shrink-0" aria-hidden="true" />
                 Currently building. Check back soon.
