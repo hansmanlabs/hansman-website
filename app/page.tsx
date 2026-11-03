@@ -46,7 +46,7 @@ export default function Home() {
                 id="hero-heading"
                 className="font-serif text-[clamp(2.375rem,1.7rem+2.9vw,4rem)] leading-[1.08] tracking-[-0.02em] text-balance"
               >
-                <E>👋</E> Hi there! <span className="font-semibold">We’re {site.name}.</span>
+                Hi there! <span className="font-semibold">We’re {site.name}.</span>
               </h1>
               <p className="mt-6 max-w-[34ch] text-[clamp(1.1875rem,1.05rem+0.6vw,1.5rem)] leading-snug text-pretty">
                 We’re a small <E>✨</E> software lab, <E>🔍</E> website and app auditors, and <E>🛠️</E> builders of
@@ -96,9 +96,7 @@ export default function Home() {
         <section id="about" aria-labelledby="about-heading" className="page scroll-mt-4 pt-4 pb-20 md:pt-8 md:pb-28">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-6 lg:col-start-7">
-              <p className={eyebrow}>
-                <E>💡</E> about
-              </p>
+
               <h2 id="about-heading" className="mt-4 max-w-[16ch] text-headline font-semibold text-balance">
                 Small ideas. Real problems. Useful solutions.
               </h2>
@@ -125,9 +123,7 @@ export default function Home() {
         {/* Services */}
         <section id="services" aria-labelledby="services-heading" className="page scroll-mt-4 py-20 md:py-28">
           <div className="mx-auto max-w-[44rem] text-center">
-            <p className={eyebrow}>
-              <E>🧪</E> services
-            </p>
+            
             <h2 id="services-heading" className="mx-auto mt-4 max-w-[17ch] text-headline font-semibold text-balance">
               Make what you already have work better.
             </h2>
@@ -220,9 +216,6 @@ export default function Home() {
         {/* Focus areas */}
         <section aria-labelledby="focus-heading" className="page py-20 md:py-28">
           <div className="max-w-[40rem]">
-            <p className={eyebrow}>
-              <E>🌱</E> what we’re building
-            </p>
             <h2 id="focus-heading" className="mt-4 text-headline font-semibold text-balance">
               Tools of our own.
             </h2>
