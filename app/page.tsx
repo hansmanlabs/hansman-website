@@ -7,7 +7,6 @@ import {
   focusAreas,
   mailto,
   mailtoPartnership,
-  mailtoReview,
   partnershipBenefits,
   photos,
   services,
@@ -21,15 +20,14 @@ const tones = {
   lavender: "bg-lavender",
 } as const;
 
-const reviews = services.filter((card) => ["technical-review", "design", "conversion"].includes(card.id));
+const serviceCards = services.filter((card) => ["design", "conversion"].includes(card.id));
 const followUp = services.find((card) => card.id === "implementation")!;
 const operations = services.find((card) => card.id === "marketing-operations")!;
 
-// Resting angle and drop for each fanned review card (desktop only).
+// Resting angle and drop for each fanned service card (desktop only).
 const fan = [
   { "--tilt": "-4deg", "--lift": "0px" },
   { "--tilt": "1.5deg", "--lift": "28px" },
-  { "--tilt": "-1.5deg", "--lift": "6px" },
 ] as unknown as CSSProperties[];
 
 /** Decorative emoji: shown, but not read aloud. */
@@ -68,8 +66,8 @@ export default function Home() {
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-4">
-                <a href={mailtoReview} className="btn btn-solid btn-dot">
-                  request a website review
+                <a href={mailtoPartnership} className="btn btn-solid btn-dot">
+                  discuss an initiative
                 </a>
                 <div className="flex items-center">
                   <a href={mailto} className={iconLink} aria-label={`Email ${site.name}`}>
@@ -138,19 +136,58 @@ export default function Home() {
               Make what you already have work better.
             </h2>
             <p className="mt-6 text-lede text-pretty text-muted">
-              We work where software development, e-commerce, marketing technology, and product building meet. Whether
-              your site or app was built by an agency, an in-house team, or an AI tool, we can review it, tell you
-              plainly what matters most, and help you fix it.
+              We work where software development, e-commerce, marketing technology, and product building meet—planning,
+              coordinating, implementing, and optimizing the digital initiatives that move a business forward.
             </p>
             <p className="mt-5 text-pretty text-muted">
-              Our <strong className="font-semibold text-ink">website and app reviews</strong> cover the three areas
-              below, including AI-generated projects. You get a prioritized list of findings with clear, practical
-              fixes, starting with what will make the biggest difference.
+              As a hands-on implementation partner, we work alongside existing marketing, creative, operations, and
+              development teams to turn priorities into production-ready work.
             </p>
           </div>
 
-          <ul className="fan mx-auto mt-14 grid max-w-[72rem] gap-5 md:mt-20 lg:grid-cols-3 lg:gap-7 lg:px-6">
-            {reviews.map((card, i) => (
+          <article
+            id={operations.id}
+            aria-labelledby={`${operations.id}-title`}
+            className={`mx-auto mt-14 grid max-w-[72rem] scroll-mt-4 gap-10 rounded-[2rem] p-7 sm:p-10 md:mt-20 md:grid-cols-[4fr_5fr] lg:gap-14 lg:p-14 ${tones[operations.tone]}`}
+          >
+            <div>
+              <p className="flex items-center gap-3 font-semibold">
+                <span className="grid size-10 place-items-center rounded-xl bg-white text-xl text-ink" aria-hidden="true">
+                  {operations.emoji}
+                </span>
+                {operations.badge}
+              </p>
+              <p className="mt-8 text-xs font-semibold tracking-[0.14em] uppercase">{operations.tag}</p>
+              <h3
+                id={`${operations.id}-title`}
+                className="mt-2 text-[clamp(1.75rem,1.4rem+1.4vw,2.5rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance"
+              >
+                {operations.title}
+              </h3>
+              <p className="mt-6 text-lg font-semibold">{operations.subtitle}</p>
+              <p className="mt-2 max-w-[46ch] text-pretty">{operations.body}</p>
+              <a href={operations.cta.href} className="btn btn-solid btn-dot mt-8">
+                {operations.cta.label}
+              </a>
+            </div>
+
+            {"capabilities" in operations && (
+              <div className="rounded-[1.5rem] bg-white/10 p-6 ring-1 ring-white/20 sm:p-8">
+                <h4 className="text-lg font-semibold">Core capabilities</h4>
+                <ul className="mt-6 grid gap-x-6 gap-y-3 text-[0.9375rem] sm:grid-cols-2">
+                  {operations.capabilities.map((capability) => (
+                    <li key={capability} className="flex gap-2.5">
+                      <span aria-hidden="true">✓</span>
+                      <span>{capability}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </article>
+
+          <ul className="fan mx-auto mt-14 grid max-w-[52rem] gap-5 md:mt-20 lg:grid-cols-2 lg:gap-7 lg:px-6">
+            {serviceCards.map((card, i) => (
               <li
                 key={card.id}
                 id={card.id}
@@ -176,12 +213,6 @@ export default function Home() {
               </li>
             ))}
           </ul>
-
-          <div className="mt-12 flex flex-col items-center gap-5 text-center lg:mt-20">
-            <a href={mailtoReview} className="btn btn-solid btn-dot">
-              request a website review
-            </a>
-          </div>
 
           <article
             id={followUp.id}
@@ -226,47 +257,6 @@ export default function Home() {
               sizes="(min-width: 64rem) 30rem, (min-width: 48rem) 16rem, calc(100vw - 5rem)"
               className="aspect-16/10 rounded-[1.25rem] bg-white/55 md:aspect-4/3"
             />
-          </article>
-
-          <article
-            id={operations.id}
-            aria-labelledby={`${operations.id}-title`}
-            className={`mx-auto mt-8 grid max-w-[72rem] scroll-mt-4 gap-10 rounded-[2rem] p-7 sm:p-10 md:grid-cols-[4fr_5fr] lg:gap-14 lg:p-14 ${tones[operations.tone]}`}
-          >
-            <div>
-              <p className="flex items-center gap-3 font-semibold">
-                <span className="grid size-10 place-items-center rounded-xl bg-white text-xl text-ink" aria-hidden="true">
-                  {operations.emoji}
-                </span>
-                {operations.badge}
-              </p>
-              <p className="mt-8 text-xs font-semibold tracking-[0.14em] uppercase">{operations.tag}</p>
-              <h3
-                id={`${operations.id}-title`}
-                className="mt-2 text-[clamp(1.75rem,1.4rem+1.4vw,2.5rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance"
-              >
-                {operations.title}
-              </h3>
-              <p className="mt-6 text-lg font-semibold">{operations.subtitle}</p>
-              <p className="mt-2 max-w-[46ch] text-pretty">{operations.body}</p>
-              <a href={operations.cta.href} className="btn btn-solid btn-dot mt-8">
-                {operations.cta.label}
-              </a>
-            </div>
-
-            {"capabilities" in operations && (
-              <div className="rounded-[1.5rem] bg-white/10 p-6 ring-1 ring-white/20 sm:p-8">
-                <h4 className="text-lg font-semibold">How we can support your team</h4>
-                <ul className="mt-6 grid gap-x-6 gap-y-3 text-[0.9375rem] sm:grid-cols-2">
-                  {operations.capabilities.map((capability) => (
-                    <li key={capability} className="flex gap-2.5">
-                      <span aria-hidden="true">✓</span>
-                      <span>{capability}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </article>
         </section>
 

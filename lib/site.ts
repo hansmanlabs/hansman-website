@@ -19,7 +19,6 @@ export const site = {
 const mailtoWith = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 
 export const mailto = mailtoWith("Hello, Hansman Labs");
-export const mailtoReview = mailtoWith("Website and app review");
 export const mailtoProject = mailtoWith("Project inquiry");
 export const mailtoPartnership = mailtoWith("Partnership inquiry");
 
@@ -41,11 +40,6 @@ export const photos = {
     src: "/photos/about.jpg",
     alt: "A hand sketching web page layouts in a notebook on a wooden desk, next to a laptop and a cup of coffee.",
     note: "About, portrait 4:5, about 1200 x 1500. A candid working detail: hands on a keyboard, sketches, coffee.",
-  },
-  technical: {
-    src: "/photos/security.jpg",
-    alt: "A developer reviewing website code on a laptop beside a short technical checklist.",
-    note: "Technical review card, 4:3. A close detail of a code or configuration review.",
   },
   design: {
     src: "/photos/design.jpg",
@@ -78,19 +72,31 @@ type ServiceCard = {
   cta: { label: string; href: string };
 };
 
-/** The services, one card each. The first three make up a website and app review. */
+/** Core service areas and hands-on implementation support. */
 export const services = [
   {
-    id: "technical-review",
-    photo: "technical",
+    id: "marketing-operations",
+    photo: "implementation",
     tone: "charcoal",
-    emoji: "⚙️",
-    badge: "Technical review",
-    tag: "Review | Technical",
-    title: "Technical website review",
-    subtitle: "Strengthen the foundation.",
-    body: "Performance, code and configuration fundamentals, integrations, analytics setup, and basic security hygiene—prioritized within the broader health of your website or app.",
-    cta: { label: "request a review", href: mailtoReview },
+    emoji: "🧭",
+    badge: "Marketing & e-commerce",
+    tag: "Hands-on operations",
+    title: "Marketing & e-commerce operations",
+    subtitle: "Plan, coordinate, implement, and optimize.",
+    body: "We bridge the gap between marketing strategy and technical execution, helping businesses coordinate initiatives, launch products and campaigns, and manage the digital systems that support their growth.",
+    capabilities: [
+      "Marketing project coordination",
+      "Product and campaign launches",
+      "Shopify and Shopify Plus management",
+      "Product listings, pricing, and promotional setup",
+      "Landing page and campaign implementation",
+      "Cross-functional stakeholder coordination",
+      "Launch readiness and quality assurance",
+      "Post-launch monitoring and optimization",
+      "Marketing analytics and reporting",
+      "Operational workflow improvements",
+    ],
+    cta: { label: "discuss your operations", href: mailtoPartnership },
   },
   {
     id: "design",
@@ -98,23 +104,23 @@ export const services = [
     tone: "sage",
     emoji: "🎨",
     badge: "Design",
-    tag: "Review | UI/UX",
+    tag: "Service | UI/UX",
     title: "UI/UX and web design",
     subtitle: "Make it easy to use.",
     body: "Navigation, typography, spacing, responsive layouts, accessibility, and whether people can find their way to what they came for.",
-    cta: { label: "request a review", href: mailtoReview },
+    cta: { label: "discuss your project", href: mailtoProject },
   },
   {
     id: "conversion",
     photo: "conversion",
     tone: "clay",
     emoji: "📈",
-    badge: "Conversion",
-    tag: "Review | CRO",
-    title: "Conversion rate optimization",
-    subtitle: "Help visitors take the next step.",
-    body: "Messaging, calls to action, forms, trust signals, and the points of friction that stop people from getting in touch or buying.",
-    cta: { label: "request a review", href: mailtoReview },
+    badge: "SEO & conversion",
+    tag: "Service | SEO & CRO",
+    title: "SEO & conversion optimization",
+    subtitle: "Find and fix what holds growth back.",
+    body: "Targeted website audits, search visibility, analytics, messaging, calls to action, forms, trust signals, and the points of friction that stop people from finding you, getting in touch, or buying.",
+    cta: { label: "discuss your project", href: mailtoProject },
   },
   {
     id: "implementation",
@@ -122,7 +128,7 @@ export const services = [
     tone: "lavender",
     emoji: "🛠️",
     badge: "Implementation",
-    tag: "After the review",
+    tag: "Plan through post-launch",
     title: "Implementation and improvements",
     subtitle: "We help you fix what we find.",
     body: "From a clear implementation roadmap through release and post-launch support, we coordinate the work and build the solution—improving interfaces, conversion flows, integrations, and the tools your business depends on.",
@@ -137,30 +143,6 @@ export const services = [
       "Post-launch support",
     ],
     cta: { label: "discuss your project", href: mailtoProject },
-  },
-  {
-    id: "marketing-operations",
-    photo: "implementation",
-    tone: "clay",
-    emoji: "🧭",
-    badge: "Marketing & e-commerce",
-    tag: "Ongoing operations",
-    title: "Marketing & e-commerce operations",
-    subtitle: "Bridge strategy and technical execution.",
-    body: "We help businesses coordinate initiatives, launch campaigns, manage e-commerce operations, and improve the systems that support their growth.",
-    capabilities: [
-      "Marketing project coordination",
-      "Product and campaign launches",
-      "Shopify and Shopify Plus storefront management",
-      "Landing page implementation",
-      "Promotional campaign implementation",
-      "Conversion rate optimization",
-      "Marketing integrations and analytics",
-      "Workflow automation",
-      "Technical QA and launch readiness",
-      "Ongoing technical support",
-    ],
-    cta: { label: "discuss your operations", href: mailtoPartnership },
   },
 ] as const satisfies ReadonlyArray<ServiceCard>;
 

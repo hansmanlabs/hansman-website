@@ -4,7 +4,7 @@
  * Design tokens
  * Contrast on canvas: ink 16.8:1 · muted 6.1:1. On paper: muted 5.5:1.
  * Pastel card tints all carry ink text at 14:1 or better. Footer: canvas on night 15.6:1.
- * Review cards: white on charcoal 15.9:1, on clay 5.0:1; ink on sage 9.2:1.
+ * Service cards: white on charcoal 15.9:1, on clay 5.0:1; ink on sage 9.2:1.
  */
 :root {
   --canvas: #faf8f4;
@@ -169,7 +169,7 @@ body {
   color: var(--muted);
 }
 
-/* Review cards: fanned like a hand of cards on wide screens, straightened on hover or focus. */
+/* Service cards: fanned like a hand of cards on wide screens, straightened on hover or focus. */
 @media (min-width: 64rem) {
   .fan > * {
     transform: rotate(var(--tilt, 0deg)) translateY(var(--lift, 0));
