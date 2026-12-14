@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { colors, loadSansFonts, Monogram } from "@/lib/brand-image";
 import { site } from "@/lib/site";
 
-export const alt = `${site.name}: Practical software, thoughtfully built.`;
+export const alt = `${site.name}: Technology, e-commerce, and marketing operations.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -44,8 +44,8 @@ export default function OpenGraphImage() {
           {site.name}
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 84, fontWeight: 600, lineHeight: 1, letterSpacing: -3.6, maxWidth: 720 }}>
-          Practical software, thoughtfully built.
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 76, fontWeight: 600, lineHeight: 1, letterSpacing: -3.2, maxWidth: 760 }}>
+          Technology, e-commerce & marketing operations.
         </div>
 
         <div style={{ position: "absolute", right: 90, top: 190, width: 330, height: 260, display: "flex" }}>

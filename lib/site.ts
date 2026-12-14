@@ -5,10 +5,10 @@
 export const site = {
   name: "Hansman Labs",
   url: "https://hansmanlabs.com",
-  title: "Hansman Labs · Practical software, thoughtfully built",
+  title: "Hansman Labs · Technology, E-Commerce & Marketing Operations",
   description:
-    "Hansman Labs builds practical software and helps businesses make their websites and apps safer, easier to use, and better at converting.",
-  tagline: "Thoughtfully built. Purposefully useful.",
+    "Hansman Labs helps growing businesses with software development, Shopify and e-commerce operations, marketing technology, technical project management, and automation.",
+  tagline: "Technology, e-commerce, and marketing operations—thoughtfully connected.",
   signoff: "built with care, one small tool at a time",
   established: 2026,
   email: "hello@hansmanlabs.com",
@@ -19,8 +19,9 @@ export const site = {
 const mailtoWith = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 
 export const mailto = mailtoWith("Hello, Hansman Labs");
-export const mailtoAudit = mailtoWith("Audit request");
+export const mailtoReview = mailtoWith("Website and app review");
 export const mailtoProject = mailtoWith("Project inquiry");
+export const mailtoPartnership = mailtoWith("Partnership inquiry");
 
 /**
  * Photo slots. Drop a file in /public/photos and set `src` (e.g. "/photos/hero.jpg") to show it.
@@ -41,10 +42,10 @@ export const photos = {
     alt: "A hand sketching web page layouts in a notebook on a wooden desk, next to a laptop and a cup of coffee.",
     note: "About, portrait 4:5, about 1200 x 1500. A candid working detail: hands on a keyboard, sketches, coffee.",
   },
-  security: {
+  technical: {
     src: "/photos/security.jpg",
-    alt: "Hands typing on a laptop showing code, beside a short paper checklist and a set of keys.",
-    note: "Security card, 4:3. A close detail: a lock, keys, or a code review on screen.",
+    alt: "A developer reviewing website code on a laptop beside a short technical checklist.",
+    note: "Technical review card, 4:3. A close detail of a code or configuration review.",
   },
   design: {
     src: "/photos/design.jpg",
@@ -73,22 +74,23 @@ type ServiceCard = {
   title: string;
   subtitle: string;
   body: string;
+  capabilities?: readonly string[];
   cta: { label: string; href: string };
 };
 
-/** The services, one card each. The first three make up an audit; the last is the follow-on work. */
+/** The services, one card each. The first three make up a website and app review. */
 export const services = [
   {
-    id: "security",
-    photo: "security",
+    id: "technical-review",
+    photo: "technical",
     tone: "charcoal",
-    emoji: "🔒",
-    badge: "Security",
-    tag: "Audit | Security",
-    title: "Security fundamentals",
-    subtitle: "Catch the common risks early.",
-    body: "Exposed secrets, authentication, authorization, input validation, dependencies, and how personal and business data is handled.",
-    cta: { label: "request an audit", href: mailtoAudit },
+    emoji: "⚙️",
+    badge: "Technical review",
+    tag: "Review | Technical",
+    title: "Technical website review",
+    subtitle: "Strengthen the foundation.",
+    body: "Performance, code and configuration fundamentals, integrations, analytics setup, and basic security hygiene—prioritized within the broader health of your website or app.",
+    cta: { label: "request a review", href: mailtoReview },
   },
   {
     id: "design",
@@ -96,11 +98,11 @@ export const services = [
     tone: "sage",
     emoji: "🎨",
     badge: "Design",
-    tag: "Audit | UI/UX",
+    tag: "Review | UI/UX",
     title: "UI/UX and web design",
     subtitle: "Make it easy to use.",
     body: "Navigation, typography, spacing, responsive layouts, accessibility, and whether people can find their way to what they came for.",
-    cta: { label: "request an audit", href: mailtoAudit },
+    cta: { label: "request a review", href: mailtoReview },
   },
   {
     id: "conversion",
@@ -108,11 +110,11 @@ export const services = [
     tone: "clay",
     emoji: "📈",
     badge: "Conversion",
-    tag: "Audit | CRO",
+    tag: "Review | CRO",
     title: "Conversion rate optimization",
     subtitle: "Help visitors take the next step.",
     body: "Messaging, calls to action, forms, trust signals, and the points of friction that stop people from getting in touch or buying.",
-    cta: { label: "request an audit", href: mailtoAudit },
+    cta: { label: "request a review", href: mailtoReview },
   },
   {
     id: "implementation",
@@ -120,13 +122,65 @@ export const services = [
     tone: "lavender",
     emoji: "🛠️",
     badge: "Implementation",
-    tag: "After the audit",
+    tag: "After the review",
     title: "Implementation and improvements",
     subtitle: "We help you fix what we find.",
-    body: "Fixing issues, improving your interface and conversion flows, and connecting the tools your business depends on, such as forms, analytics, and email tools.",
+    body: "From a clear implementation roadmap through release and post-launch support, we coordinate the work and build the solution—improving interfaces, conversion flows, integrations, and the tools your business depends on.",
+    capabilities: [
+      "Project scoping and planning",
+      "Implementation roadmaps",
+      "Stakeholder coordination",
+      "Cross-functional collaboration",
+      "Technical requirements",
+      "Quality assurance",
+      "Deployment and release management",
+      "Post-launch support",
+    ],
     cta: { label: "discuss your project", href: mailtoProject },
   },
+  {
+    id: "marketing-operations",
+    photo: "implementation",
+    tone: "clay",
+    emoji: "🧭",
+    badge: "Marketing & e-commerce",
+    tag: "Ongoing operations",
+    title: "Marketing & e-commerce operations",
+    subtitle: "Bridge strategy and technical execution.",
+    body: "We help businesses coordinate initiatives, launch campaigns, manage e-commerce operations, and improve the systems that support their growth.",
+    capabilities: [
+      "Marketing project coordination",
+      "Product and campaign launches",
+      "Shopify and Shopify Plus storefront management",
+      "Landing page implementation",
+      "Promotional campaign implementation",
+      "Conversion rate optimization",
+      "Marketing integrations and analytics",
+      "Workflow automation",
+      "Technical QA and launch readiness",
+      "Ongoing technical support",
+    ],
+    cta: { label: "discuss your operations", href: mailtoPartnership },
+  },
 ] as const satisfies ReadonlyArray<ServiceCard>;
+
+export const partnershipBenefits = [
+  {
+    emoji: "🛠️",
+    title: "Technical execution",
+    body: "Turn business and marketing initiatives into reliable, production-ready solutions.",
+  },
+  {
+    emoji: "🧩",
+    title: "Operational support",
+    body: "Coordinate launches, resolve bottlenecks, and improve the workflows that keep work moving.",
+  },
+  {
+    emoji: "📈",
+    title: "Continuous improvement",
+    body: "Find and implement opportunities across conversion, performance, analytics, and automation.",
+  },
+] as const;
 
 export const focusAreas = [
   {

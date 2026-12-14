@@ -14,6 +14,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.title,
   description: site.description,
+  keywords: [
+    "technology consulting",
+    "software development",
+    "Shopify development",
+    "e-commerce operations",
+    "marketing operations",
+    "technical project management",
+    "business process automation",
+    "conversion rate optimization",
+  ],
   applicationName: site.name,
   alternates: { canonical: "/" },
   openGraph: {
