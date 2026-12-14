@@ -20,14 +20,17 @@ const tones = {
   lavender: "bg-lavender",
 } as const;
 
-const serviceCards = services.filter((card) => ["marketing-operations", "conversion"].includes(card.id));
-const followUp = services.find((card) => card.id === "software-development")!;
-const featuredService = services.find((card) => card.id === "shopify-development")!;
+const serviceCards = services.filter((card) =>
+  ["ai-automation", "digital-experience", "geo-audits"].includes(card.id),
+);
+const followUp = services.find((card) => card.id === "technology-consulting")!;
+const featuredService = services.find((card) => card.id === "software-engineering")!;
 
 // Resting angle and drop for each fanned service card (desktop only).
 const fan = [
   { "--tilt": "-4deg", "--lift": "0px" },
   { "--tilt": "1.5deg", "--lift": "28px" },
+  { "--tilt": "-1.5deg", "--lift": "6px" },
 ] as unknown as CSSProperties[];
 
 const eyebrow = "text-[0.9375rem] font-medium text-muted";
@@ -49,21 +52,20 @@ export default function Home() {
                 id="hero-heading"
                 className="text-[clamp(2.375rem,1.7rem+2.9vw,4rem)] leading-[1.05] tracking-[-0.04em] text-balance"
               >
-                <span className="font-semibold">Your Shopify Development & Marketing Operations Partner</span>
+                <span className="font-semibold">Technology Consulting. Intelligent Automation. Digital Innovation.</span>
               </h1>
               <p className="mt-6 max-w-[42ch] text-[clamp(1.1875rem,1.05rem+0.6vw,1.5rem)] leading-snug text-pretty">
-                We help growing Shopify brands streamline operations, execute marketing initiatives, improve customer
-                experiences, and solve technical challenges through hands-on development, automation, and ongoing
-                support.
+                We help businesses solve technical challenges, streamline operations, and improve their digital
+                presence through custom software, intelligent automation, and data-driven consulting.
               </p>
               <p className="mt-5 max-w-[50ch] text-pretty text-muted">
-                From storefront development to campaign execution and custom software, we plan the work, coordinate
-                the moving pieces, and implement production-ready solutions.
+                From discovery and strategy through design and implementation, we turn complex needs into useful,
+                maintainable digital solutions.
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-4">
                 <a href={mailtoPartnership} className="btn btn-solid btn-dot">
-                  discuss your Shopify project
+                  discuss a technical challenge
                 </a>
                 <div className="flex items-center">
                   <a href={mailto} className={iconLink} aria-label={`Email ${site.name}`}>
@@ -80,8 +82,8 @@ export default function Home() {
               <p className="mt-8 flex items-baseline gap-2.5 text-sm text-muted">
                 <span className="status-dot shrink-0 -translate-y-px" aria-hidden="true" />
                 <span>
-                  <span className="whitespace-nowrap">Shopify development</span> ·{" "}
-                  <span className="whitespace-nowrap">Marketing operations</span> ·{" "}
+                  <span className="whitespace-nowrap">Software engineering</span> ·{" "}
+                  <span className="whitespace-nowrap">AI & automation</span> ·{" "}
                   <span className="whitespace-nowrap">Est. {site.established}</span>
                 </span>
               </p>
@@ -132,12 +134,12 @@ export default function Home() {
               Make what you already have work better.
             </h2>
             <p className="mt-6 text-lede text-pretty text-muted">
-              We specialize in Shopify and Shopify Plus, connecting storefront development, marketing operations,
-              growth optimization, and custom software into practical, end-to-end support.
+              We work across software engineering, intelligent automation, digital experience, discoverability, and
+              technology strategy—connecting recommendations to hands-on technical implementation.
             </p>
             <p className="mt-5 text-pretty text-muted">
-              Beyond Shopify, we also build software and automation for businesses that need custom applications,
-              integrations, internal tools, and more efficient workflows.
+              Whether you need to build a product, improve an existing experience, automate a workflow, or make a
+              better technology decision, we focus on practical solutions that fit the business.
             </p>
           </div>
 
@@ -182,7 +184,7 @@ export default function Home() {
             )}
           </article>
 
-          <ul className="fan mx-auto mt-14 grid max-w-[52rem] gap-5 md:mt-20 lg:grid-cols-2 lg:gap-7 lg:px-6">
+          <ul className="fan mx-auto mt-14 grid max-w-[72rem] gap-5 md:mt-20 lg:grid-cols-3 lg:gap-7 lg:px-6">
             {serviceCards.map((card, i) => (
               <li
                 key={card.id}
@@ -278,8 +280,8 @@ export default function Home() {
               </div>
               <div>
                 <p className="text-lede text-pretty text-muted">
-                  Engage {site.name} as an ongoing technical partner across Shopify development, marketing operations,
-                  growth optimization, software, and automation—without building an entire in-house team.
+                  Engage {site.name} as an ongoing technical partner across software engineering, automation, digital
+                  experience, assessments, and technology strategy—without building an entire in-house team.
                 </p>
                 <a href={mailtoPartnership} className="btn btn-solid btn-dot mt-7">
                   discuss a partnership
@@ -308,8 +310,8 @@ export default function Home() {
                 </p>
                 <p>
                   Our perspective includes prior professional experience delivered within a broader agency team across
-                  Shopify Plus, large e-commerce catalogs, conversion optimization, custom applications, SEO, paid
-                  media, analytics, and launch coordination. These were not direct {site.name} client engagements.
+                  e-commerce platforms, custom applications, conversion optimization, SEO, analytics, and technical
+                  delivery. These were not direct {site.name} client engagements.
                 </p>
               </div>
             </div>

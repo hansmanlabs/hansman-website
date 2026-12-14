@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { colors, loadSansFonts, Monogram } from "@/lib/brand-image";
 import { site } from "@/lib/site";
 
-export const alt = `${site.name}: Your Shopify development and marketing operations partner.`;
+export const alt = `${site.name}: Technology consulting, intelligent automation, and digital innovation.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -44,8 +44,8 @@ export default function OpenGraphImage() {
           {site.name}
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 72, fontWeight: 600, lineHeight: 1, letterSpacing: -3, maxWidth: 780 }}>
-          Your Shopify development & marketing operations partner.
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 68, fontWeight: 600, lineHeight: 1, letterSpacing: -2.8, maxWidth: 800 }}>
+          Technology consulting. Intelligent automation. Digital innovation.
         </div>
 
         <div style={{ position: "absolute", right: 90, top: 190, width: 330, height: 260, display: "flex" }}>
