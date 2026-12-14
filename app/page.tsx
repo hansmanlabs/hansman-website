@@ -209,12 +209,15 @@ export default function Home() {
                   <p className="mt-2 max-w-[48ch] text-[0.9375rem] leading-relaxed">{card.body}</p>
                   {"capabilities" in card && (
                     <ul className="mt-5 space-y-2 text-[0.875rem] leading-snug">
-                      {card.capabilities.map((capability) => (
+                      {card.capabilities.slice(0, 5).map((capability) => (
                         <li key={capability} className="flex gap-2">
                           <span aria-hidden="true">✓</span>
                           <span>{capability}</span>
                         </li>
                       ))}
+                      {card.capabilities.length > 5 && (
+                        <li className="pt-1 font-semibold opacity-80">+ {card.capabilities.length - 5} more</li>
+                      )}
                     </ul>
                   )}
                 </div>
