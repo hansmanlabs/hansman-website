@@ -20,20 +20,15 @@ const tones = {
   lavender: "bg-lavender",
 } as const;
 
-const serviceCards = services.filter((card) => ["design", "conversion"].includes(card.id));
-const followUp = services.find((card) => card.id === "implementation")!;
-const operations = services.find((card) => card.id === "marketing-operations")!;
+const serviceCards = services.filter((card) => ["marketing-operations", "conversion"].includes(card.id));
+const followUp = services.find((card) => card.id === "software-development")!;
+const featuredService = services.find((card) => card.id === "shopify-development")!;
 
 // Resting angle and drop for each fanned service card (desktop only).
 const fan = [
   { "--tilt": "-4deg", "--lift": "0px" },
   { "--tilt": "1.5deg", "--lift": "28px" },
 ] as unknown as CSSProperties[];
-
-/** Decorative emoji: shown, but not read aloud. */
-function E({ children }: { children: string }) {
-  return <span aria-hidden="true">{children}</span>;
-}
 
 const eyebrow = "text-[0.9375rem] font-medium text-muted";
 const iconLink =
@@ -54,20 +49,21 @@ export default function Home() {
                 id="hero-heading"
                 className="text-[clamp(2.375rem,1.7rem+2.9vw,4rem)] leading-[1.05] tracking-[-0.04em] text-balance"
               >
-                <span className="font-semibold">Technology, e-commerce & marketing operations.</span>
+                <span className="font-semibold">Your Shopify Development & Marketing Operations Partner</span>
               </h1>
-              <p className="mt-6 max-w-[39ch] text-[clamp(1.1875rem,1.05rem+0.6vw,1.5rem)] leading-snug text-pretty">
-                Hi there! We’re {site.name}: a small <E>✨</E> software lab that connects engineering, marketing, and
-                business operations.
+              <p className="mt-6 max-w-[42ch] text-[clamp(1.1875rem,1.05rem+0.6vw,1.5rem)] leading-snug text-pretty">
+                We help growing Shopify brands streamline operations, execute marketing initiatives, improve customer
+                experiences, and solve technical challenges through hands-on development, automation, and ongoing
+                support.
               </p>
               <p className="mt-5 max-w-[50ch] text-pretty text-muted">
-                We help growing businesses streamline operations, improve digital experiences, and move initiatives
-                forward through software development, automation, and hands-on technical support.
+                From storefront development to campaign execution and custom software, we plan the work, coordinate
+                the moving pieces, and implement production-ready solutions.
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-4">
                 <a href={mailtoPartnership} className="btn btn-solid btn-dot">
-                  discuss an initiative
+                  discuss your Shopify project
                 </a>
                 <div className="flex items-center">
                   <a href={mailto} className={iconLink} aria-label={`Email ${site.name}`}>
@@ -84,7 +80,7 @@ export default function Home() {
               <p className="mt-8 flex items-baseline gap-2.5 text-sm text-muted">
                 <span className="status-dot shrink-0 -translate-y-px" aria-hidden="true" />
                 <span>
-                  <span className="whitespace-nowrap">Software & e-commerce</span> ·{" "}
+                  <span className="whitespace-nowrap">Shopify development</span> ·{" "}
                   <span className="whitespace-nowrap">Marketing operations</span> ·{" "}
                   <span className="whitespace-nowrap">Est. {site.established}</span>
                 </span>
@@ -136,46 +132,46 @@ export default function Home() {
               Make what you already have work better.
             </h2>
             <p className="mt-6 text-lede text-pretty text-muted">
-              We work where software development, e-commerce, marketing technology, and product building meet—planning,
-              coordinating, implementing, and optimizing the digital initiatives that move a business forward.
+              We specialize in Shopify and Shopify Plus, connecting storefront development, marketing operations,
+              growth optimization, and custom software into practical, end-to-end support.
             </p>
             <p className="mt-5 text-pretty text-muted">
-              As a hands-on implementation partner, we work alongside existing marketing, creative, operations, and
-              development teams to turn priorities into production-ready work.
+              Beyond Shopify, we also build software and automation for businesses that need custom applications,
+              integrations, internal tools, and more efficient workflows.
             </p>
           </div>
 
           <article
-            id={operations.id}
-            aria-labelledby={`${operations.id}-title`}
-            className={`mx-auto mt-14 grid max-w-[72rem] scroll-mt-4 gap-10 rounded-[2rem] p-7 sm:p-10 md:mt-20 md:grid-cols-[4fr_5fr] lg:gap-14 lg:p-14 ${tones[operations.tone]}`}
+            id={featuredService.id}
+            aria-labelledby={`${featuredService.id}-title`}
+            className={`mx-auto mt-14 grid max-w-[72rem] scroll-mt-4 gap-10 rounded-[2rem] p-7 sm:p-10 md:mt-20 md:grid-cols-[4fr_5fr] lg:gap-14 lg:p-14 ${tones[featuredService.tone]}`}
           >
             <div>
               <p className="flex items-center gap-3 font-semibold">
                 <span className="grid size-10 place-items-center rounded-xl bg-white text-xl text-ink" aria-hidden="true">
-                  {operations.emoji}
+                  {featuredService.emoji}
                 </span>
-                {operations.badge}
+                {featuredService.badge}
               </p>
-              <p className="mt-8 text-xs font-semibold tracking-[0.14em] uppercase">{operations.tag}</p>
+              <p className="mt-8 text-xs font-semibold tracking-[0.14em] uppercase">{featuredService.tag}</p>
               <h3
-                id={`${operations.id}-title`}
+                id={`${featuredService.id}-title`}
                 className="mt-2 text-[clamp(1.75rem,1.4rem+1.4vw,2.5rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance"
               >
-                {operations.title}
+                {featuredService.title}
               </h3>
-              <p className="mt-6 text-lg font-semibold">{operations.subtitle}</p>
-              <p className="mt-2 max-w-[46ch] text-pretty">{operations.body}</p>
-              <a href={operations.cta.href} className="btn btn-solid btn-dot mt-8">
-                {operations.cta.label}
+              <p className="mt-6 text-lg font-semibold">{featuredService.subtitle}</p>
+              <p className="mt-2 max-w-[46ch] text-pretty">{featuredService.body}</p>
+              <a href={featuredService.cta.href} className="btn btn-solid btn-dot mt-8">
+                {featuredService.cta.label}
               </a>
             </div>
 
-            {"capabilities" in operations && (
+            {"capabilities" in featuredService && (
               <div className="rounded-[1.5rem] bg-white/10 p-6 ring-1 ring-white/20 sm:p-8">
                 <h4 className="text-lg font-semibold">Core capabilities</h4>
                 <ul className="mt-6 grid gap-x-6 gap-y-3 text-[0.9375rem] sm:grid-cols-2">
-                  {operations.capabilities.map((capability) => (
+                  {featuredService.capabilities.map((capability) => (
                     <li key={capability} className="flex gap-2.5">
                       <span aria-hidden="true">✓</span>
                       <span>{capability}</span>
@@ -209,6 +205,16 @@ export default function Home() {
                   <h3 className="mt-5 text-[1.625rem] leading-tight font-semibold tracking-[-0.025em]">{card.title}</h3>
                   <p className="mt-3 font-semibold">{card.subtitle}</p>
                   <p className="mt-2 max-w-[48ch] text-[0.9375rem] leading-relaxed">{card.body}</p>
+                  {"capabilities" in card && (
+                    <ul className="mt-5 space-y-2 text-[0.875rem] leading-snug">
+                      {card.capabilities.map((capability) => (
+                        <li key={capability} className="flex gap-2">
+                          <span aria-hidden="true">✓</span>
+                          <span>{capability}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </li>
             ))}
@@ -265,15 +271,15 @@ export default function Home() {
           <div className="dots rounded-[2rem] bg-paper px-7 py-14 sm:px-10 md:px-14 md:py-20 lg:px-16">
             <div className="grid gap-8 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-16">
               <div>
-                <p className={eyebrow}>An extension of your team</p>
+                <p className={eyebrow}>How we work</p>
                 <h2 id="partnership-heading" className="mt-4 max-w-[17ch] text-headline font-semibold text-balance">
-                  Your fractional technology & marketing partner.
+                  Ongoing support, across every pillar.
                 </h2>
               </div>
               <div>
                 <p className="text-lede text-pretty text-muted">
-                  Get ongoing access to technical expertise, project coordination, and hands-on implementation without
-                  the overhead of building an entire in-house team.
+                  Engage {site.name} as an ongoing technical partner across Shopify development, marketing operations,
+                  growth optimization, software, and automation—without building an entire in-house team.
                 </p>
                 <a href={mailtoPartnership} className="btn btn-solid btn-dot mt-7">
                   discuss a partnership
