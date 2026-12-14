@@ -60,7 +60,7 @@ export function ServiceCapabilities({
               <form method="dialog">
                 <button
                   type="submit"
-                  className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-paper text-xl transition-colors hover:bg-line"
+                  className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-paper text-xl transition-colors hover:bg-sage/40"
                   aria-label="Close capabilities"
                 >
                   <span aria-hidden="true">×</span>

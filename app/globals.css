@@ -16,6 +16,7 @@
 
   --charcoal: #232320;
   --sage: #9ccb9f;
+  --sage-hover: #afd8b2;
   --clay: #b4532a;
   --butter: #fbf5df;
   --peach: #fbeee4;
@@ -138,6 +139,13 @@ body {
 .btn-solid:hover {
   background: #3a3a36;
 }
+.btn-accent {
+  background: var(--sage);
+  color: var(--ink);
+}
+.btn-accent:hover {
+  background: var(--sage-hover);
+}
 .btn-ghost {
   box-shadow: inset 0 0 0 1px rgb(28 28 26 / 0.22);
 }
@@ -160,13 +168,15 @@ body {
   transition: text-decoration-color 200ms ease;
 }
 .link:hover {
-  text-decoration-color: currentColor;
+  text-decoration-color: var(--sage);
 }
 .link-quiet {
-  transition: color 200ms ease;
+  border-radius: 9999px;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 .link-quiet:hover {
-  color: var(--muted);
+  background: rgb(156 203 159 / 0.22);
+  color: var(--ink);
 }
 
 /* Service cards: fanned like a hand of cards on wide screens, straightened on hover or focus. */
