@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { GitHubIcon, MailIcon } from "@/components/icons";
 import { Photo } from "@/components/photo";
+import { ServiceCapabilities } from "@/components/service-capabilities";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -208,17 +209,11 @@ export default function Home() {
                   <p className="mt-3 font-semibold">{card.subtitle}</p>
                   <p className="mt-2 max-w-[48ch] text-[0.9375rem] leading-relaxed">{card.body}</p>
                   {"capabilities" in card && (
-                    <ul className="mt-5 space-y-2 text-[0.875rem] leading-snug">
-                      {card.capabilities.slice(0, 5).map((capability) => (
-                        <li key={capability} className="flex gap-2">
-                          <span aria-hidden="true">✓</span>
-                          <span>{capability}</span>
-                        </li>
-                      ))}
-                      {card.capabilities.length > 5 && (
-                        <li className="pt-1 font-semibold opacity-80">+ {card.capabilities.length - 5} more</li>
-                      )}
-                    </ul>
+                    <ServiceCapabilities
+                      serviceId={card.id}
+                      serviceTitle={card.title}
+                      capabilities={card.capabilities}
+                    />
                   )}
                 </div>
               </li>
