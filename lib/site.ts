@@ -61,7 +61,7 @@ export const photos = {
 type ServiceCard = {
   id: string;
   photo: keyof typeof photos;
-  tone: "charcoal" | "sage" | "clay" | "lavender" | "butter";
+  tone: "charcoal" | "clay" | "lavender" | "butter";
   emoji: string;
   badge: string;
   tag: string;

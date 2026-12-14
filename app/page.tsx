@@ -16,7 +16,6 @@ import {
 
 const tones = {
   charcoal: "bg-charcoal text-white on-dark",
-  sage: "bg-sage text-ink",
   clay: "bg-clay text-white on-dark",
   lavender: "bg-lavender",
   butter: "bg-butter text-ink",
@@ -35,9 +34,9 @@ const fan = [
   { "--tilt": "-1.5deg", "--lift": "6px" },
 ] as unknown as CSSProperties[];
 
-const eyebrow = "inline-flex rounded-full bg-sage px-3 py-1 text-[0.875rem] font-semibold text-ink";
+const eyebrow = "text-[0.9375rem] font-medium text-muted";
 const iconLink =
-  "inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-sage/30";
+  "inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-black/5";
 
 export default function Home() {
   return (
@@ -54,13 +53,7 @@ export default function Home() {
                 id="hero-heading"
                 className="text-[clamp(2.375rem,1.7rem+2.9vw,4rem)] leading-[1.05] tracking-[-0.04em] text-balance"
               >
-                <span className="font-semibold">
-                  Technology Consulting. {" "}
-                  <span className="underline decoration-sage decoration-[0.14em] underline-offset-[0.08em]">
-                    Intelligent Automation.
-                  </span>{" "}
-                  Digital Innovation.
-                </span>
+                <span className="font-semibold">Technology Consulting. Intelligent Automation. Digital Innovation.</span>
               </h1>
               <p className="mt-6 max-w-[42ch] text-[clamp(1.1875rem,1.05rem+0.6vw,1.5rem)] leading-snug text-pretty">
                 We help businesses solve technical challenges, streamline operations, and improve their digital
@@ -72,7 +65,7 @@ export default function Home() {
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-4">
-                <a href={mailtoPartnership} className="btn btn-accent btn-dot">
+                <a href={mailtoPartnership} className="btn btn-solid btn-dot">
                   discuss a technical challenge
                 </a>
                 <div className="flex items-center">
@@ -158,14 +151,12 @@ export default function Home() {
           >
             <div>
               <p className="flex items-center gap-3 font-semibold">
-                <span className="grid size-10 place-items-center rounded-xl bg-sage text-xl text-ink" aria-hidden="true">
+                <span className="grid size-10 place-items-center rounded-xl bg-white text-xl text-ink" aria-hidden="true">
                   {featuredService.emoji}
                 </span>
                 {featuredService.badge}
               </p>
-              <p className="mt-8 inline-flex rounded-full bg-sage px-3 py-1 text-xs font-semibold tracking-[0.12em] text-ink uppercase">
-                {featuredService.tag}
-              </p>
+              <p className="mt-8 text-xs font-semibold tracking-[0.14em] uppercase">{featuredService.tag}</p>
               <h3
                 id={`${featuredService.id}-title`}
                 className="mt-2 text-[clamp(1.75rem,1.4rem+1.4vw,2.5rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance"
@@ -174,7 +165,7 @@ export default function Home() {
               </h3>
               <p className="mt-6 text-lg font-semibold">{featuredService.subtitle}</p>
               <p className="mt-2 max-w-[46ch] text-pretty">{featuredService.body}</p>
-              <a href={featuredService.cta.href} className="btn btn-accent btn-dot mt-8">
+              <a href={featuredService.cta.href} className="btn btn-solid btn-dot mt-8">
                 {featuredService.cta.label}
               </a>
             </div>
@@ -209,10 +200,10 @@ export default function Home() {
                 />
                 <div className="mt-6 px-3 md:max-lg:mt-0 md:max-lg:py-4">
                   <p className="flex items-center gap-2.5 text-sm font-semibold">
-                    <span className="grid size-8 place-items-center rounded-lg bg-sage text-base text-ink" aria-hidden="true">
+                    <span className="grid size-8 place-items-center rounded-lg bg-white text-base text-ink" aria-hidden="true">
                       {card.emoji}
                     </span>
-                    <span className="rounded-full bg-sage px-2.5 py-1 text-xs text-ink">{card.tag}</span>
+                    {card.tag}
                   </p>
                   <h3 className="mt-5 text-[1.625rem] leading-tight font-semibold tracking-[-0.025em]">{card.title}</h3>
                   <p className="mt-3 font-semibold">{card.subtitle}</p>
@@ -237,16 +228,14 @@ export default function Home() {
             <div>
               <p className="flex items-center gap-3 font-semibold">
                 <span
-                  className="grid size-10 place-items-center rounded-xl bg-sage text-xl text-ink shadow-[0_1px_2px_rgb(0_0_0/0.06)]"
+                  className="grid size-10 place-items-center rounded-xl bg-white text-xl shadow-[0_1px_2px_rgb(0_0_0/0.06)]"
                   aria-hidden="true"
                 >
                   {followUp.emoji}
                 </span>
                 {followUp.badge}
               </p>
-              <p className="mt-8 inline-flex rounded-full bg-sage px-3 py-1 text-xs font-semibold tracking-[0.12em] text-ink uppercase">
-                {followUp.tag}
-              </p>
+              <p className="mt-8 text-xs font-semibold tracking-[0.14em] uppercase">{followUp.tag}</p>
               <h3
                 id={`${followUp.id}-title`}
                 className="mt-2 text-[clamp(1.75rem,1.4rem+1.4vw,2.5rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance"
@@ -265,7 +254,7 @@ export default function Home() {
                   ))}
                 </ul>
               )}
-              <a href={followUp.cta.href} className="btn btn-accent btn-dot mt-8">
+              <a href={followUp.cta.href} className="btn btn-solid btn-dot mt-8">
                 {followUp.cta.label}
               </a>
             </div>
@@ -292,7 +281,7 @@ export default function Home() {
                   Engage {site.name} as an ongoing technical partner across software engineering, automation, digital
                   experience, assessments, and technology strategy—without building an entire in-house team.
                 </p>
-                <a href={mailtoPartnership} className="btn btn-accent btn-dot mt-7">
+                <a href={mailtoPartnership} className="btn btn-solid btn-dot mt-7">
                   discuss a partnership
                 </a>
               </div>
