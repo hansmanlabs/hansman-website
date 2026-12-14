@@ -34,9 +34,9 @@ const fan = [
   { "--tilt": "-1.5deg", "--lift": "6px" },
 ] as unknown as CSSProperties[];
 
-const eyebrow = "text-[0.9375rem] font-medium text-muted";
+const eyebrow = "text-[0.9375rem] font-medium text-clay";
 const iconLink =
-  "inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-black/5";
+  "inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-clay/10";
 
 export default function Home() {
   return (
@@ -53,7 +53,9 @@ export default function Home() {
                 id="hero-heading"
                 className="text-[clamp(2.375rem,1.7rem+2.9vw,4rem)] leading-[1.05] tracking-[-0.04em] text-balance"
               >
-                <span className="font-semibold">Technology Consulting. Intelligent Automation. Digital Innovation.</span>
+                <span className="font-semibold">
+                  Technology Consulting. Intelligent Automation. <span className="text-clay">Digital Innovation.</span>
+                </span>
               </h1>
               <p className="mt-6 max-w-[42ch] text-[clamp(1.1875rem,1.05rem+0.6vw,1.5rem)] leading-snug text-pretty">
                 We help businesses solve technical challenges, streamline operations, and improve their digital
@@ -151,7 +153,10 @@ export default function Home() {
           >
             <div>
               <p className="flex items-center gap-3 font-semibold">
-                <span className="grid size-10 place-items-center rounded-xl bg-white text-xl text-ink" aria-hidden="true">
+                <span
+                  className="grid size-10 place-items-center rounded-xl bg-white text-xl text-ink ring-1 ring-clay/20"
+                  aria-hidden="true"
+                >
                   {featuredService.emoji}
                 </span>
                 {featuredService.badge}
@@ -200,7 +205,10 @@ export default function Home() {
                 />
                 <div className="mt-6 px-3 md:max-lg:mt-0 md:max-lg:py-4">
                   <p className="flex items-center gap-2.5 text-sm font-semibold">
-                    <span className="grid size-8 place-items-center rounded-lg bg-white text-base text-ink" aria-hidden="true">
+                    <span
+                      className="grid size-8 place-items-center rounded-lg bg-white text-base text-ink ring-1 ring-clay/20"
+                      aria-hidden="true"
+                    >
                       {card.emoji}
                     </span>
                     {card.tag}
@@ -228,7 +236,7 @@ export default function Home() {
             <div>
               <p className="flex items-center gap-3 font-semibold">
                 <span
-                  className="grid size-10 place-items-center rounded-xl bg-white text-xl shadow-[0_1px_2px_rgb(0_0_0/0.06)]"
+                  className="grid size-10 place-items-center rounded-xl bg-white text-xl shadow-[0_1px_2px_rgb(0_0_0/0.06)] ring-1 ring-clay/20"
                   aria-hidden="true"
                 >
                   {followUp.emoji}

@@ -8,7 +8,7 @@ export const colors = {
   ink: "#1c1c1a",
   muted: "#5f5e58",
   butter: "#f7ecc4",
-  peach: "#f8dcc8",
+  clay: "#b4532a",
   mint: "#d7e8d0",
 };
 
