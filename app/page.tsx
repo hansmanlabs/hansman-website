@@ -275,7 +275,7 @@ export default function Home() {
               <div>
                 <p className={eyebrow}>How we work</p>
                 <h2 id="partnership-heading" className="mt-4 max-w-[17ch] text-headline font-semibold text-balance">
-                  Ongoing support, across every pillar.
+                  Ongoing support, built around your needs.
                 </h2>
               </div>
               <div>
