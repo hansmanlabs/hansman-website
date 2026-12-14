@@ -79,9 +79,9 @@ export const services = [
     photo: "implementation",
     tone: "charcoal",
     emoji: "🧭",
-    badge: "Marketing & e-commerce",
+    badge: "Marketing & E-Commerce",
     tag: "Hands-on operations",
-    title: "Marketing & e-commerce operations",
+    title: "Marketing & E-Commerce Operations",
     subtitle: "Plan, coordinate, implement, and optimize.",
     body: "We bridge the gap between marketing strategy and technical execution, helping businesses coordinate initiatives, launch products and campaigns, and manage the digital systems that support their growth.",
     capabilities: [
