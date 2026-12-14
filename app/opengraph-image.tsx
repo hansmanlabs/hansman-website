@@ -50,7 +50,7 @@ export default function OpenGraphImage() {
 
         <div style={{ position: "absolute", right: 90, top: 190, width: 330, height: 260, display: "flex" }}>
           <div style={{ ...card(colors.butter, -7, 20), left: 0 }} />
-          <div style={{ ...card(colors.clay, 3, 50), left: 95 }} />
+          <div style={{ ...card(colors.peach, 3, 50), left: 95 }} />
           <div style={{ ...card(colors.mint, -2, 30), left: 185 }} />
         </div>
       </div>
