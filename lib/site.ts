@@ -105,7 +105,7 @@ export const services = [
     tag: "Service | Automate",
     title: "AI & Business Automation",
     subtitle: "Reduce manual work with practical, intelligent systems.",
-    body: "We combine automation, integrations, and focused AI capabilities to improve efficiency while keeping people in control of important decisions.",
+    body: "Practical automation and focused AI that reduce manual work while keeping people in control.",
     capabilities: [
       "AI-powered applications",
       "Business workflow automation",
@@ -126,7 +126,7 @@ export const services = [
     tag: "Service | Experience",
     title: "UI/UX & Digital Experience",
     subtitle: "Make complex digital experiences feel clear and intuitive.",
-    body: "We balance business objectives with user needs to improve how people understand, navigate, and use digital products.",
+    body: "Clear, intuitive digital experiences shaped around user needs and business goals.",
     capabilities: [
       "User interface design",
       "User experience evaluations",
@@ -147,7 +147,7 @@ export const services = [
     tag: "Service | Discoverability",
     title: "Digital Growth & GEO Audits",
     subtitle: "Understand how search, AI discovery, and conversion journeys connect.",
-    body: "Generative Engine Optimization (GEO) helps make your digital content clear, useful, and discoverable to AI-powered search tools. We assess traditional search, generative discovery, and conversion paths, then provide prioritized recommendations and technical improvements.",
+    body: "GEO helps AI-powered search tools understand and surface useful content. We assess discoverability, technical SEO, and conversion paths.",
     capabilities: [
       "GEO readiness assessments",
       "AI search visibility analysis",
