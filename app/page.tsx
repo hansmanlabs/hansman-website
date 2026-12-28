@@ -1,31 +1,38 @@
 import type { CSSProperties } from "react";
 import { GitHubIcon, MailIcon } from "@/components/icons";
 import { Photo } from "@/components/photo";
+import { ServiceCapabilities } from "@/components/service-capabilities";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { focusAreas, mailto, mailtoAudit, photos, services, site } from "@/lib/site";
+import {
+  focusAreas,
+  mailto,
+  mailtoPartnership,
+  partnershipBenefits,
+  photos,
+  services,
+  site,
+} from "@/lib/site";
 
 const tones = {
   charcoal: "bg-charcoal text-white on-dark",
-  sage: "bg-sage text-ink",
   clay: "bg-clay text-white on-dark",
   lavender: "bg-lavender",
+  butter: "bg-butter text-ink",
 } as const;
 
-const audits = services.filter((card) => card.id !== "implementation");
-const followUp = services.find((card) => card.id === "implementation")!;
+const serviceCards = services.filter((card) =>
+  ["ai-automation", "digital-experience", "geo-audits"].includes(card.id),
+);
+const followUp = services.find((card) => card.id === "technology-consulting")!;
+const featuredService = services.find((card) => card.id === "software-engineering")!;
 
-// Resting angle and drop for each fanned audit card (desktop only).
+// Resting angle and drop for each fanned service card (desktop only).
 const fan = [
   { "--tilt": "-4deg", "--lift": "0px" },
   { "--tilt": "1.5deg", "--lift": "28px" },
   { "--tilt": "-1.5deg", "--lift": "6px" },
 ] as unknown as CSSProperties[];
-
-/** Decorative emoji: shown, but not read aloud. */
-function E({ children }: { children: string }) {
-  return <span aria-hidden="true">{children}</span>;
-}
 
 const eyebrow = "text-[0.9375rem] font-medium text-muted";
 const iconLink =
@@ -46,20 +53,20 @@ export default function Home() {
                 id="hero-heading"
                 className="text-[clamp(2.375rem,1.7rem+2.9vw,4rem)] leading-[1.05] tracking-[-0.04em] text-balance"
               >
-                Hi there! <span className="font-semibold">We’re {site.name}.</span>
+                <span className="font-semibold">Technology Consulting. Intelligent Automation. Digital Innovation.</span>
               </h1>
-              <p className="mt-6 max-w-[34ch] text-[clamp(1.1875rem,1.05rem+0.6vw,1.5rem)] leading-snug text-pretty">
-                We’re a small <E>✨</E> software lab, <E>🔍</E> website and app auditors, and <E>🛠️</E> builders of
-                practical tools.
+              <p className="mt-6 max-w-[42ch] text-[clamp(1.1875rem,1.05rem+0.6vw,1.5rem)] leading-snug text-pretty">
+                We help businesses solve technical challenges, streamline operations, and improve their digital
+                presence through custom software, intelligent automation, and data-driven consulting.
               </p>
               <p className="mt-5 max-w-[50ch] text-pretty text-muted">
-                Good tools should make life simpler, not more complicated. We help businesses make their websites and
-                apps safer, easier to use, and better at converting.
+                From discovery and strategy through design and implementation, we turn complex needs into useful,
+                maintainable digital solutions.
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-4">
-                <a href={mailtoAudit} className="btn btn-solid btn-dot">
-                  request an audit
+                <a href={mailtoPartnership} className="btn btn-solid btn-dot">
+                  discuss a technical challenge
                 </a>
                 <div className="flex items-center">
                   <a href={mailto} className={iconLink} aria-label={`Email ${site.name}`}>
@@ -76,8 +83,8 @@ export default function Home() {
               <p className="mt-8 flex items-baseline gap-2.5 text-sm text-muted">
                 <span className="status-dot shrink-0 -translate-y-px" aria-hidden="true" />
                 <span>
-                  <span className="whitespace-nowrap">Independent software lab</span> ·{" "}
-                  <span className="whitespace-nowrap">Currently building</span> ·{" "}
+                  <span className="whitespace-nowrap">Software engineering</span> ·{" "}
+                  <span className="whitespace-nowrap">AI & automation</span> ·{" "}
                   <span className="whitespace-nowrap">Est. {site.established}</span>
                 </span>
               </p>
@@ -128,19 +135,58 @@ export default function Home() {
               Make what you already have work better.
             </h2>
             <p className="mt-6 text-lede text-pretty text-muted">
-              We work where web development, marketing technology, and product building meet. Whether your site or app
-              was built by an agency, an in-house team, or an AI tool, we can review it, tell you plainly what matters
-              most, and help you fix it.
+              We work across software engineering, intelligent automation, digital experience, discoverability, and
+              technology strategy—connecting recommendations to hands-on technical implementation.
             </p>
             <p className="mt-5 text-pretty text-muted">
-              Our <strong className="font-semibold text-ink">website and app audits</strong> cover the three areas
-              below, including AI-generated projects. You get a prioritized list of findings with clear, practical
-              fixes, starting with what will make the biggest difference.
+              Whether you need to build a product, improve an existing experience, automate a workflow, or make a
+              better technology decision, we focus on practical solutions that fit the business.
             </p>
           </div>
 
+          <article
+            id={featuredService.id}
+            aria-labelledby={`${featuredService.id}-title`}
+            className={`mx-auto mt-14 grid max-w-[72rem] scroll-mt-4 gap-10 rounded-[2rem] p-7 sm:p-10 md:mt-20 md:grid-cols-[4fr_5fr] lg:gap-14 lg:p-14 ${tones[featuredService.tone]}`}
+          >
+            <div>
+              <p className="flex items-center gap-3 font-semibold">
+                <span className="grid size-10 place-items-center rounded-xl bg-white text-xl text-ink" aria-hidden="true">
+                  {featuredService.emoji}
+                </span>
+                {featuredService.badge}
+              </p>
+              <p className="mt-8 text-xs font-semibold tracking-[0.14em] uppercase">{featuredService.tag}</p>
+              <h3
+                id={`${featuredService.id}-title`}
+                className="mt-2 text-[clamp(1.75rem,1.4rem+1.4vw,2.5rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance"
+              >
+                {featuredService.title}
+              </h3>
+              <p className="mt-6 text-lg font-semibold">{featuredService.subtitle}</p>
+              <p className="mt-2 max-w-[46ch] text-pretty">{featuredService.body}</p>
+              <a href={featuredService.cta.href} className="btn btn-solid btn-dot mt-8">
+                {featuredService.cta.label}
+              </a>
+            </div>
+
+            {"capabilities" in featuredService && (
+              <div className="rounded-[1.5rem] bg-white/10 p-6 ring-1 ring-white/20 sm:p-8">
+                <h4 className="text-lg font-semibold">Core capabilities</h4>
+                <ul className="mt-6 grid gap-x-6 gap-y-3 text-[0.9375rem] sm:grid-cols-2">
+                  {featuredService.capabilities.map((capability) => (
+                    <li key={capability} className="flex gap-2.5">
+                      <span aria-hidden="true">✓</span>
+                      <span>{capability}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </article>
+
           <ul className="fan mx-auto mt-14 grid max-w-[72rem] gap-5 md:mt-20 lg:grid-cols-3 lg:gap-7 lg:px-6">
-            {audits.map((card, i) => (
+            {serviceCards.map((card, i) => (
               <li
                 key={card.id}
                 id={card.id}
@@ -162,20 +208,17 @@ export default function Home() {
                   <h3 className="mt-5 text-[1.625rem] leading-tight font-semibold tracking-[-0.025em]">{card.title}</h3>
                   <p className="mt-3 font-semibold">{card.subtitle}</p>
                   <p className="mt-2 max-w-[48ch] text-[0.9375rem] leading-relaxed">{card.body}</p>
+                  {"capabilities" in card && (
+                    <ServiceCapabilities
+                      serviceId={card.id}
+                      serviceTitle={card.title}
+                      capabilities={card.capabilities}
+                    />
+                  )}
                 </div>
               </li>
             ))}
           </ul>
-
-          <div className="mt-12 flex flex-col items-center gap-5 text-center lg:mt-20">
-            <a href={mailtoAudit} className="btn btn-solid btn-dot">
-              request an audit
-            </a>
-            <p className="max-w-[60ch] text-sm text-muted">
-              <strong className="font-semibold text-ink">Security fundamentals review.</strong> Penetration testing and
-              compliance certification are outside the scope.
-            </p>
-          </div>
 
           <article
             id={followUp.id}
@@ -201,6 +244,16 @@ export default function Home() {
               </h3>
               <p className="mt-6 text-lg font-semibold">{followUp.subtitle}</p>
               <p className="mt-2 max-w-[46ch] text-pretty">{followUp.body}</p>
+              {"capabilities" in followUp && (
+                <ul className="mt-6 grid gap-x-5 gap-y-2 text-sm sm:grid-cols-2">
+                  {followUp.capabilities.map((capability) => (
+                    <li key={capability} className="flex gap-2.5">
+                      <span aria-hidden="true">✓</span>
+                      <span>{capability}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <a href={followUp.cta.href} className="btn btn-solid btn-dot mt-8">
                 {followUp.cta.label}
               </a>
@@ -211,6 +264,56 @@ export default function Home() {
               className="aspect-16/10 rounded-[1.25rem] bg-white/55 md:aspect-4/3"
             />
           </article>
+        </section>
+
+        {/* Ongoing partnership */}
+        <section id="partnership" aria-labelledby="partnership-heading" className="page scroll-mt-4 py-20 md:py-28">
+          <div className="dots rounded-[2rem] bg-paper px-7 py-14 sm:px-10 md:px-14 md:py-20 lg:px-16">
+            <div className="grid gap-8 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-16">
+              <div>
+                <p className={eyebrow}>How we work</p>
+                <h2 id="partnership-heading" className="mt-4 max-w-[17ch] text-headline font-semibold text-balance">
+                  Ongoing support, built around your needs.
+                </h2>
+              </div>
+              <div>
+                <p className="text-lede text-pretty text-muted">
+                  Engage {site.name} as an ongoing technical partner across software engineering, automation, digital
+                  experience, assessments, and technology strategy—without building an entire in-house team.
+                </p>
+                <a href={mailtoPartnership} className="btn btn-solid btn-dot mt-7">
+                  discuss a partnership
+                </a>
+              </div>
+            </div>
+
+            <ul className="mt-12 grid gap-5 md:grid-cols-3">
+              {partnershipBenefits.map((benefit) => (
+                <li key={benefit.title} className="rounded-[1.5rem] bg-white/75 p-7 ring-1 ring-black/[0.06]">
+                  <span className="text-2xl" aria-hidden="true">
+                    {benefit.emoji}
+                  </span>
+                  <h3 className="mt-5 text-[1.25rem] font-semibold tracking-[-0.02em]">{benefit.title}</h3>
+                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">{benefit.body}</p>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-10 border-t border-black/10 pt-8 md:grid md:grid-cols-[2fr_3fr] md:gap-10">
+              <p className="font-semibold">Built to work alongside your people.</p>
+              <div className="mt-3 space-y-3 text-[0.9375rem] text-muted md:mt-0">
+                <p>
+                  We collaborate with existing marketing, design, operations, and development teams—coordinating the
+                  work and handling the technical implementation when it is time to build.
+                </p>
+                <p>
+                  Our perspective includes prior professional experience delivered within a broader agency team across
+                  e-commerce platforms, custom applications, conversion optimization, SEO, analytics, and technical
+                  delivery. These were not direct {site.name} client engagements.
+                </p>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* Focus areas */}

@@ -5,10 +5,10 @@
 export const site = {
   name: "Hansman Labs",
   url: "https://hansmanlabs.com",
-  title: "Hansman Labs · Practical software, thoughtfully built",
+  title: "Hansman Labs · Technology Consulting & Software Engineering",
   description:
-    "Hansman Labs builds practical software and helps businesses make their websites and apps safer, easier to use, and better at converting.",
-  tagline: "Thoughtfully built. Purposefully useful.",
+    "Hansman Labs helps businesses with technology consulting, custom software development, AI automation, digital experience, GEO audits, technical SEO, and conversion optimization.",
+  tagline: "Software engineering, intelligent automation, and digital innovation—thoughtfully connected.",
   signoff: "built with care, one small tool at a time",
   established: 2026,
   email: "hello@hansmanlabs.com",
@@ -19,8 +19,8 @@ export const site = {
 const mailtoWith = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 
 export const mailto = mailtoWith("Hello, Hansman Labs");
-export const mailtoAudit = mailtoWith("Audit request");
 export const mailtoProject = mailtoWith("Project inquiry");
+export const mailtoPartnership = mailtoWith("Technology consulting inquiry");
 
 /**
  * Photo slots. Drop a file in /public/photos and set `src` (e.g. "/photos/hero.jpg") to show it.
@@ -40,11 +40,6 @@ export const photos = {
     src: "/photos/about.jpg",
     alt: "A hand sketching web page layouts in a notebook on a wooden desk, next to a laptop and a cup of coffee.",
     note: "About, portrait 4:5, about 1200 x 1500. A candid working detail: hands on a keyboard, sketches, coffee.",
-  },
-  security: {
-    src: "/photos/security.jpg",
-    alt: "Hands typing on a laptop showing code, beside a short paper checklist and a set of keys.",
-    note: "Security card, 4:3. A close detail: a lock, keys, or a code review on screen.",
   },
   design: {
     src: "/photos/design.jpg",
@@ -66,67 +61,150 @@ export const photos = {
 type ServiceCard = {
   id: string;
   photo: keyof typeof photos;
-  tone: "charcoal" | "sage" | "clay" | "lavender";
+  tone: "charcoal" | "clay" | "lavender" | "butter";
   emoji: string;
   badge: string;
   tag: string;
   title: string;
   subtitle: string;
   body: string;
+  capabilities?: readonly string[];
   cta: { label: string; href: string };
 };
 
-/** The services, one card each. The first three make up an audit; the last is the follow-on work. */
+/** Core service areas and hands-on implementation support. */
 export const services = [
   {
-    id: "security",
-    photo: "security",
+    id: "software-engineering",
+    photo: "implementation",
     tone: "charcoal",
-    emoji: "🔒",
-    badge: "Security",
-    tag: "Audit | Security",
-    title: "Security fundamentals",
-    subtitle: "Catch the common risks early.",
-    body: "Exposed secrets, authentication, authorization, input validation, dependencies, and how personal and business data is handled.",
-    cta: { label: "request an audit", href: mailtoAudit },
+    emoji: "🛠️",
+    badge: "Software engineering",
+    tag: "Service | Build",
+    title: "Software Engineering",
+    subtitle: "Practical, scalable software tailored to your business.",
+    body: "We design and build dependable software around real business needs—from early product ideas to modern applications and connected systems.",
+    capabilities: [
+      "Custom web applications",
+      "SaaS development",
+      "Internal business tools",
+      "API development and integrations",
+      "Database design",
+      "Cloud-based applications",
+      "MVP development",
+      "Software modernization",
+    ],
+    cta: { label: "discuss your software project", href: mailtoProject },
   },
   {
-    id: "design",
+    id: "ai-automation",
+    photo: "implementation",
+    tone: "charcoal",
+    emoji: "⚙️",
+    badge: "AI & automation",
+    tag: "Service | Automate",
+    title: "AI & Business Automation",
+    subtitle: "Reduce manual work with practical, intelligent systems.",
+    body: "Practical automation and focused AI that reduce manual work while keeping people in control.",
+    capabilities: [
+      "AI-powered applications",
+      "Business workflow automation",
+      "AI integrations",
+      "Reporting and data automation",
+      "System integrations",
+      "Internal productivity tools",
+      "Process optimization",
+    ],
+    cta: { label: "discuss an automation", href: mailtoProject },
+  },
+  {
+    id: "digital-experience",
     photo: "design",
-    tone: "sage",
+    tone: "butter",
     emoji: "🎨",
-    badge: "Design",
-    tag: "Audit | UI/UX",
-    title: "UI/UX and web design",
-    subtitle: "Make it easy to use.",
-    body: "Navigation, typography, spacing, responsive layouts, accessibility, and whether people can find their way to what they came for.",
-    cta: { label: "request an audit", href: mailtoAudit },
+    badge: "UI/UX & digital experience",
+    tag: "Service | Experience",
+    title: "UI/UX & Digital Experience",
+    subtitle: "Make complex digital experiences feel clear and intuitive.",
+    body: "Clear, intuitive digital experiences shaped around user needs and business goals.",
+    capabilities: [
+      "User interface design",
+      "User experience evaluations",
+      "Wireframes and interactive prototypes",
+      "Customer journey analysis",
+      "Responsive design",
+      "Usability improvements",
+      "Conversion-focused design recommendations",
+    ],
+    cta: { label: "discuss your project", href: mailtoProject },
   },
   {
-    id: "conversion",
+    id: "geo-audits",
     photo: "conversion",
     tone: "clay",
     emoji: "📈",
-    badge: "Conversion",
-    tag: "Audit | CRO",
-    title: "Conversion rate optimization",
-    subtitle: "Help visitors take the next step.",
-    body: "Messaging, calls to action, forms, trust signals, and the points of friction that stop people from getting in touch or buying.",
-    cta: { label: "request an audit", href: mailtoAudit },
+    badge: "Digital growth & GEO",
+    tag: "Service | Discoverability",
+    title: "Digital Growth & GEO Audits",
+    subtitle: "Understand how search, AI discovery, and conversion journeys connect.",
+    body: "GEO helps AI-powered search tools understand and surface useful content. We assess discoverability, technical SEO, and conversion paths.",
+    capabilities: [
+      "GEO readiness assessments",
+      "AI search visibility analysis",
+      "Generative search discoverability",
+      "Technical SEO audits",
+      "Structured data and schema analysis",
+      "Content discoverability assessments",
+      "Conversion rate optimization audits",
+      "Customer journey and conversion friction analysis",
+      "Website performance assessments",
+      "Analytics and tracking reviews",
+      "Prioritized improvement roadmaps",
+    ],
+    cta: { label: "discuss an assessment", href: mailtoProject },
   },
   {
-    id: "implementation",
+    id: "technology-consulting",
     photo: "implementation",
     tone: "lavender",
-    emoji: "🛠️",
-    badge: "Implementation",
-    tag: "After the audit",
-    title: "Implementation and improvements",
-    subtitle: "We help you fix what we find.",
-    body: "Fixing issues, improving your interface and conversion flows, and connecting the tools your business depends on, such as forms, analytics, and email tools.",
-    cta: { label: "discuss your project", href: mailtoProject },
+    emoji: "🧭",
+    badge: "Technology consulting",
+    tag: "Service | Plan",
+    title: "Technology Consulting",
+    subtitle: "Make informed technology decisions with a practical path forward.",
+    body: "We help businesses clarify technical challenges, evaluate options, and identify solutions that fit their goals, operations, and resources.",
+    capabilities: [
+      "Technical discovery",
+      "Software architecture recommendations",
+      "Technology and platform selection",
+      "Technical feasibility assessments",
+      "Business process analysis",
+      "Integration planning",
+      "Implementation roadmaps",
+      "Technical project planning",
+      "Software and automation strategy",
+    ],
+    cta: { label: "discuss your challenge", href: mailtoPartnership },
   },
 ] as const satisfies ReadonlyArray<ServiceCard>;
+
+export const partnershipBenefits = [
+  {
+    emoji: "🛠️",
+    title: "Technical execution",
+    body: "Turn business and marketing initiatives into reliable, production-ready solutions.",
+  },
+  {
+    emoji: "🧩",
+    title: "Operational support",
+    body: "Coordinate launches, resolve bottlenecks, and improve the workflows that keep work moving.",
+  },
+  {
+    emoji: "📈",
+    title: "Continuous improvement",
+    body: "Find and implement opportunities across conversion, performance, analytics, and automation.",
+  },
+] as const;
 
 export const focusAreas = [
   {
