@@ -40,7 +40,10 @@ export function SelectedWork() {
           <p className="text-[0.9375rem] font-medium text-muted">Professional experience</p>
           <h2 id="experience-heading" className="mt-4 text-headline font-semibold text-balance">Selected work.</h2>
         </div>
-        <p className="max-w-[49ch] text-muted">{experienceCredit}</p>
+        <div className="max-w-[49ch] space-y-3">
+          <p>Shopify development shaped by how people browse, decide, and check out.</p>
+          <p className="text-[0.9375rem] text-muted">{experienceCredit}</p>
+        </div>
       </div>
       <div className="mt-10 grid gap-5 md:mt-14 lg:grid-cols-2 lg:gap-7">
         {caseStudies.map((project, index) => <WorkCard key={project.slug} project={project} featured={index === 0} />)}

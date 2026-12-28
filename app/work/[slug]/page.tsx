@@ -78,21 +78,36 @@ export default async function CaseStudyPage({ params }: Props) {
             <p className="mt-6 text-sm text-muted">Public storefront captures · December 2026</p>
           </div>
 
-          <section aria-labelledby="challenge" className="mt-16 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12 md:mt-24">
-            <h2 id="challenge" className="text-headline font-semibold text-balance">The challenge.</h2>
-            <p className="max-w-[65ch] text-lede text-muted">{project.challenge}</p>
+          <section aria-labelledby="journey" className="mt-16 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12 md:mt-24">
+            <h2 id="journey" className="text-headline font-semibold text-balance">The customer journey.</h2>
+            <p className="max-w-[65ch] text-lede text-muted">{project.journey}</p>
           </section>
 
-          <section aria-labelledby="contributions" className="mt-16 md:mt-24">
-            <h2 id="contributions" className="text-headline font-semibold">What I worked on.</h2>
-            <ul className={`mt-6 grid gap-5 ${project.contributions.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
-              {project.contributions.map((item) => (
-                <li key={item.title} className="rounded-card border border-line bg-white/65 p-6 sm:p-7">
-                  <h3 className="text-lg font-semibold tracking-[-0.015em]">{item.title}</h3>
-                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">{item.body}</p>
+          <section aria-labelledby="steps" className="mt-16 md:mt-24">
+            <h2 id="steps" className="text-headline font-semibold text-balance">Friction points, and what I changed.</h2>
+            <p className="mt-4 max-w-[65ch] text-muted">Each friction point is a problem the work was designed to address, not a finding from customer research.</p>
+            <ol className="mt-8 grid gap-5">
+              {project.steps.map((step) => (
+                <li key={step.stage} className="rounded-card border border-line bg-white/65 p-6 sm:p-7">
+                  <h3 className="text-lg font-semibold tracking-[-0.015em]">{step.stage}</h3>
+                  <dl className="mt-4 grid gap-5 text-[0.9375rem] leading-relaxed md:grid-cols-3 md:gap-8">
+                    <div><dt className="font-medium">Designed to address</dt><dd className="mt-1 text-muted">{step.friction}</dd></div>
+                    <div><dt className="font-medium">What I changed</dt><dd className="mt-1 text-muted">{step.change}</dd></div>
+                    <div><dt className="font-medium">Intended effect</dt><dd className="mt-1 text-muted">{step.intent}</dd></div>
+                  </dl>
                 </li>
               ))}
-            </ul>
+            </ol>
+            {project.ongoing && (
+              <p className="mt-6 max-w-[75ch] text-muted">
+                <span className="font-medium text-ink">Ongoing optimization:</span> {project.ongoing.join(" · ")}
+              </p>
+            )}
+            {project.safeguards?.map((item) => (
+              <p key={item.label} className="mt-3 max-w-[75ch] text-muted">
+                <span className="font-medium text-ink">{item.label}:</span> {item.body}
+              </p>
+            ))}
           </section>
 
           {project.details.length > 0 && (
@@ -133,9 +148,23 @@ export default async function CaseStudyPage({ params }: Props) {
             </details>
           </section>
 
-          <section aria-labelledby="outcome" className="mt-16 rounded-panel bg-mint p-7 sm:p-10 md:mt-24 lg:p-12">
-            <h2 id="outcome" className="text-headline font-semibold">The outcome.</h2>
-            <p className="mt-5 max-w-[70ch] text-lede">{project.outcome}</p>
+          <section aria-labelledby="results" className="mt-16 rounded-panel bg-mint p-7 sm:p-10 md:mt-24 lg:p-12">
+            <h2 id="results" className="text-headline font-semibold">Results and intent.</h2>
+            <div className="mt-7 grid gap-8 md:grid-cols-2 md:gap-12">
+              <div>
+                <h3 className="text-lg font-semibold tracking-[-0.015em]">Verified</h3>
+                <ul className="mt-3 list-disc space-y-2 pl-5">
+                  {project.verified.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold tracking-[-0.015em]">Intended business impact</h3>
+                <p className="mt-3">{project.intended}</p>
+                <h3 className="mt-7 text-lg font-semibold tracking-[-0.015em]">Metrics to track</h3>
+                <p className="mt-3">{project.kpis.join(" · ")}</p>
+                <p className="mt-3 text-sm text-muted">These are the measures this work is meant to influence, not reported results.</p>
+              </div>
+            </div>
           </section>
 
           <nav aria-label="More case studies" className="mt-16 border-t border-line pt-9">
