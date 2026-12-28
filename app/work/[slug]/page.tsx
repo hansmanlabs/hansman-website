@@ -85,7 +85,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
           <section aria-labelledby="contributions" className="mt-16 md:mt-24">
             <h2 id="contributions" className="text-headline font-semibold">What I worked on.</h2>
-            <ul className="mt-6 grid gap-5 md:grid-cols-3">
+            <ul className={`mt-6 grid gap-5 ${project.contributions.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
               {project.contributions.map((item) => (
                 <li key={item.title} className="rounded-card border border-line bg-white/65 p-6 sm:p-7">
                   <h3 className="text-lg font-semibold tracking-[-0.015em]">{item.title}</h3>
@@ -100,7 +100,7 @@ export default async function CaseStudyPage({ params }: Props) {
               <h2 id="details" className="text-headline font-semibold">A closer look.</h2>
               <div className="mt-8 grid gap-8 md:grid-cols-2">
                 {project.details.map((capture) => (
-                  <div key={capture.src} className={capture.width > 1000 && project.details.length === 3 ? "md:col-span-2" : undefined}>
+                  <div key={capture.src} className={capture.width > 1000 && project.details.length % 2 === 1 ? "md:col-span-2" : undefined}>
                     <CaptureFigure capture={capture} />
                   </div>
                 ))}

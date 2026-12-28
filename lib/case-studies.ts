@@ -33,7 +33,7 @@ export const caseStudies: CaseStudy[] = [
     slug: "bibboards",
     name: "BibBoards",
     title: "Making complex commerce work behind the scenes.",
-    summary: "Shopify Plus development for a running-accessories brand, with a focus on shipping logic, custom product workflows, and storefront reliability.",
+    summary: "Shopify Plus development for a running-accessories brand, with a focus on shipping logic, discount protection, and storefront reliability.",
     role: "Shopify developer & technical project lead",
     platform: "Shopify Plus",
     disciplines: ["Shopify Functions", "Liquid", "TypeScript", "E-commerce QA"],
@@ -41,21 +41,19 @@ export const caseStudies: CaseStudy[] = [
     challenge: "BibBoards serves everyday shoppers, event organizers, and wholesale buyers. Each purchasing flow has different shipping and product requirements, but the storefront needs to feel straightforward to all of them.",
     contributions: [
       { title: "Bulk shipping automation", body: "Built and tested a Shopify delivery-customization function to present the appropriate shipping option for qualifying carts, while preserving standard delivery for other purchases." },
-      { title: "Custom product experience", body: "Implemented the custom backer-card product setup, quantity-based pricing rules, and related customization workflow." },
       { title: "Operational reliability", body: "Supported storefront updates, discount protection, cart and checkout testing, and coordination of production changes." },
     ],
     outcome: "Shoppers can see shipping options suited to their order, and the team has a more maintainable way to manage complex commerce rules. The delivery function was verified against 31 automated test scenarios during development.",
     desktop: capture("bibshot", 1440, 811, "BibBoards desktop storefront with race bib clips and a product navigation header", "Live desktop storefront"),
     mobile: capture("bibmobile", 390, 844, "BibBoards mobile homepage showing the main product message and product cards", "Mobile storefront"),
     details: [
-      capture("bibcustom", 1440, 811, "Public BibBoards create-your-own product flow with image upload and quantity pricing", "The broader public product-customization experience"),
-      capture("bibbacker", 1440, 811, "Custom bibSNAPS backer-card product page showing quantity tiers and ordering information", "Custom backer-card product setup"),
+      capture("bibcustom", 1440, 811, "Public BibBoards create-your-own product flow with image upload and quantity pricing", "Public create-your-own page"),
     ],
     walkthrough: {
       src: "/work/bibboards-walkthrough.mp4",
       poster: "/work/bibshot.webp",
-      description: "A silent, screenshot-based walkthrough of the public storefront and custom-product ordering context.",
-      steps: ["Desktop storefront and product navigation", "Create-your-own upload entry point", "Custom backer-card quantity tier and product details"],
+      description: "A silent, screenshot-based walkthrough of the public storefront and create-your-own page.",
+      steps: ["Desktop storefront and product navigation", "Create-your-own upload entry point"],
     },
   },
   {
