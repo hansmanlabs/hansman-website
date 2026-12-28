@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import Link from "next/link";
 import { LogoMark } from "@/components/logo-mark";
 import { mailto, services, site } from "@/lib/site";
 
@@ -31,14 +32,19 @@ export function SiteFooter() {
             </h2>
             <ul className="mt-4">
               <li>
-                <a href="#about" className={link}>
+                <Link href="/#about" className={link}>
                   About
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#services" className={link}>
+                <Link href="/#experience" className={link}>
+                  Selected work
+                </Link>
+              </li>
+              <li>
+                <Link href="/#services" className={link}>
                   Services
-                </a>
+                </Link>
               </li>
             </ul>
           </nav>
@@ -50,9 +56,9 @@ export function SiteFooter() {
             <ul className="mt-4">
               {services.map((card) => (
                 <li key={card.id}>
-                  <a href={`#${card.id}`} className={link}>
+                  <Link href={`/#${card.id}`} className={link}>
                     {card.badge}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { GitHubIcon, MailIcon } from "@/components/icons";
 import { Photo } from "@/components/photo";
+import { SelectedWork } from "@/components/selected-work";
 import { ServiceCapabilities } from "@/components/service-capabilities";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -126,6 +127,8 @@ export default function Home() {
             />
           </div>
         </section>
+
+        <SelectedWork />
 
         {/* Services */}
         <section id="services" aria-labelledby="services-heading" className="page scroll-mt-4 py-20 md:py-28">
