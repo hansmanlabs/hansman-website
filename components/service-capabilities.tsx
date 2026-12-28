@@ -30,7 +30,7 @@ export function ServiceCapabilities({
           <li className="pt-1">
             <button
               type="button"
-              className="link cursor-pointer font-semibold opacity-80 transition-opacity hover:opacity-100"
+              className="link cursor-pointer font-semibold"
               onClick={() => dialogRef.current?.showModal()}
               aria-haspopup="dialog"
             >

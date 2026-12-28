@@ -25,8 +25,8 @@ export type CaseStudy = {
   steps: JourneyStep[];
   /** Continuing work that isn't tied to one step. */
   ongoing?: string[];
-  /** Order checks that run after purchase, kept separate from anything that acts at checkout. */
-  monitoring?: string;
+  /** Order protections. Keep checks that act at checkout separate from monitoring after purchase. */
+  safeguards?: { label: string; body: string }[];
   /** Confirmed by testing or by checking the public site. */
   verified: string[];
   intended: string;
@@ -85,7 +85,10 @@ export const caseStudies: CaseStudy[] = [
       "Product ratings on product cards",
       "Conversion tracking on the B2B lead form",
     ],
-    monitoring: "Built a post-purchase check that flags possible shipping and discount errors for manual review. This is monitoring, not automated discount prevention.",
+    safeguards: [
+      { label: "Discount prevention", body: "Built a Shopify Function that automatically rejects discount codes when the cart contains protected bulk products." },
+      { label: "Order monitoring", body: "Built a separate post-purchase check that flags possible shipping and discount errors for manual review. It doesn’t block orders or discounts." },
+    ],
     verified: [
       "The bulk shipping function is live in production, was tested there, and passes all 51 of its automated tests.",
       "The public custom bibSNAPS page offers both ordering paths and shows volume pricing before checkout.",

@@ -103,11 +103,11 @@ export default async function CaseStudyPage({ params }: Props) {
                 <span className="font-medium text-ink">Ongoing optimization:</span> {project.ongoing.join(" · ")}
               </p>
             )}
-            {project.monitoring && (
-              <p className="mt-3 max-w-[75ch] text-muted">
-                <span className="font-medium text-ink">Order monitoring:</span> {project.monitoring}
+            {project.safeguards?.map((item) => (
+              <p key={item.label} className="mt-3 max-w-[75ch] text-muted">
+                <span className="font-medium text-ink">{item.label}:</span> {item.body}
               </p>
-            )}
+            ))}
           </section>
 
           {project.details.length > 0 && (
