@@ -99,8 +99,8 @@ export default async function CaseStudyPage({ params }: Props) {
             <section aria-labelledby="details" className="mt-16 md:mt-24">
               <h2 id="details" className="text-headline font-semibold">A closer look.</h2>
               <div className="mt-8 grid gap-8 md:grid-cols-2">
-                {project.details.map((capture) => (
-                  <div key={capture.src} className={capture.width > 1000 && project.details.length % 2 === 1 ? "md:col-span-2" : undefined}>
+                {project.details.map((capture, index) => (
+                  <div key={capture.src} className={index === 0 && project.details.length % 2 === 1 ? "md:col-span-2" : undefined}>
                     <CaptureFigure capture={capture} />
                   </div>
                 ))}
