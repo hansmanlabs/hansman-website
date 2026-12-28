@@ -51,7 +51,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${roboto.variable} antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${roboto.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
