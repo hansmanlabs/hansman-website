@@ -6,7 +6,10 @@ export type Capture = {
   height: number;
 };
 
-/** One point in the customer journey. `intent` is the goal of the change, never a measured result. */
+/**
+ * One point in the customer journey. `friction` is the problem the change was designed to address, not observed
+ * customer behavior. `intent` is the goal of the change, never a measured result.
+ */
 export type JourneyStep = { stage: string; friction: string; change: string; intent: string };
 
 export type CaseStudy = {
@@ -22,10 +25,10 @@ export type CaseStudy = {
   steps: JourneyStep[];
   /** Continuing work that isn't tied to one step. */
   ongoing?: string[];
+  /** Order checks that run after purchase, kept separate from anything that acts at checkout. */
+  monitoring?: string;
   /** Confirmed by testing or by checking the public site. */
   verified: string[];
-  /** Results reported for the project, without published analytics. */
-  reported?: string[];
   intended: string;
   /** Metrics the work is meant to influence. */
   kpis: string[];
@@ -49,31 +52,31 @@ export const caseStudies: CaseStudy[] = [
     platform: "Shopify Plus",
     disciplines: ["Conversion optimization", "Shopify Functions", "Liquid", "TypeScript", "E-commerce QA"],
     website: "https://bibboards.com/",
-    journey: "A runner buying one set, a race ordering hundreds, and a wholesale buyer all use the same store. Each one chooses or customizes a product, sets a quantity, reviews the cart, and picks shipping, and each can get stuck at a different point.",
+    journey: "A runner buying one set, a race ordering hundreds, and a wholesale buyer all use the same store. Each one chooses or customizes a product, sets a quantity, reviews the cart, and picks shipping, and each step has its own chance to lose them.",
     steps: [
       {
         stage: "Start a custom order",
-        friction: "Some event and brand buyers arrive with finished artwork. Others only have an idea. A single starting point leaves one group unsure what to do next.",
+        friction: "Event and brand buyers may have finished artwork or only an idea. A single starting point could leave one group unsure what to do next.",
         change: "Developed the custom bibSNAPS page around two paths: upload artwork and preview it, or request a design. Volume pricing, proof details, and FAQs sit on the same page.",
         intent: "Give every buyer a clear next step, and answer price and proof questions before they leave the page.",
       },
       {
         stage: "Customize the product",
-        friction: "An unsuitable file or an unclear upload step can end a custom order halfway through.",
+        friction: "An unsuitable file or an unclear upload step could end a custom order halfway through.",
         change: "Improved upload instructions and preview behavior, and added file-size checks with visible error messages and a way to reset the design.",
         intent: "Help more shoppers who start a design finish it and add it to the cart.",
       },
       {
         stage: "Review the cart",
-        friction: "Bulk tiers and bundles have their own quantity rules. If the cart breaks them without explaining why, the order stalls.",
+        friction: "Bulk tiers and bundles have their own quantity rules. If the cart enforced them without explaining why, an order could stall.",
         change: "Added minimum-quantity checks, locked quantities for specific price tiers, and clear cart messages. Automated tests cover totals, quantity changes, and the checkout button.",
         intent: "Keep the price a shopper agreed to intact, and avoid cart errors on the way to checkout.",
       },
       {
         stage: "Choose shipping",
-        friction: "Bulk orders and small orders need different rates. Options that don’t fit the order create doubt at the last step.",
+        friction: "Bulk orders and small orders need different rates. Options that don’t fit the order could create doubt at the last step.",
         change: "Built a Shopify Function that shows the matching flat rate for qualifying bulk orders and leaves standard shipping in place for everything else.",
-        intent: "Make the shipping cost clear at a point where surprises can lead to abandoned checkouts.",
+        intent: "Make the shipping cost clear at a point where surprises could lead to abandoned checkouts.",
       },
     ],
     ongoing: [
@@ -82,12 +85,10 @@ export const caseStudies: CaseStudy[] = [
       "Product ratings on product cards",
       "Conversion tracking on the B2B lead form",
     ],
+    monitoring: "Built a post-purchase check that flags possible shipping and discount errors for manual review. This is monitoring, not automated discount prevention.",
     verified: [
-      "The shipping function passes all 51 of its automated tests.",
+      "The bulk shipping function is live in production, was tested there, and passes all 51 of its automated tests.",
       "The public custom bibSNAPS page offers both ordering paths and shows volume pricing before checkout.",
-    ],
-    reported: [
-      "Conversion doubled on the custom bibSNAPS page.",
     ],
     intended: "More completed custom and bulk orders, with fewer shoppers lost to upload problems, cart errors, or unclear shipping.",
     kpis: ["Conversion rate", "Add-to-cart rate", "Cart abandonment", "Checkout completion", "Average order value"],
@@ -124,25 +125,26 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         stage: "Understand the extras",
-        friction: "Cut-outs and small-order fees feel like surprises when they first appear in the cart.",
+        friction: "Cut-outs and small-order fees could feel like surprises if they first appeared in the cart.",
         change: "Added separate kitchen and vanity cut-out quantities. The product page states the price per cut-out and when a small-order fee may apply.",
         intent: "Set expectations early, so the cart total is easier to trust.",
       },
       {
         stage: "Review the cart",
-        friction: "Measured quantities are easy to break in a standard cart, and related services can be left behind when a countertop is removed.",
+        friction: "A standard cart would let shoppers change measured quantities by accident, or leave related services behind after removing a countertop.",
         change: "Kept separately measured areas on their own lines, locked calculated quantities, and showed countertop area in square feet. The small-order fee and cut-outs update with the countertops in the cart.",
         intent: "Keep complex orders accurate, and reduce the corrections that interrupt checkout.",
       },
       {
         stage: "Complete the project",
-        friction: "Flooring shoppers often need matching trims, and finding them separately adds work.",
+        friction: "A flooring project may also need matching trims, and finding them separately would add work.",
         change: "Built a compatible trims and accessories block with quantities and quick add, plus product-type filters and breadcrumbs.",
         intent: "Make it easier to buy everything for the project in one order.",
       },
     ],
     verified: [
       "In the captured example, 10 ft² shows $804 in material cost and 30 ft² shows $2,412, before cut-outs and fees.",
+      "The live storefront lists 113 countertop products.",
       "The public product page shows the cut-out price and the small-order fee notice before the cart.",
     ],
     intended: "More shoppers moving from browsing to a priced, accurate cart, and larger orders where trims and accessories fit the project. Catalog work is ongoing.",
@@ -170,17 +172,17 @@ export const caseStudies: CaseStudy[] = [
     platform: "Shopify",
     disciplines: ["Liquid", "Responsive UX", "Technical SEO", "Content"],
     website: "https://valeriosusa.com/pages/cafe-menu",
-    journey: "For a local café, the decision often happens before the visit. Customers look for the menu, compare drinks and prices, and then decide whether to stop by or order, often on a phone.",
+    journey: "A café customer may decide before the visit: find the menu, compare drinks and prices, then stop by or order. The menu page was designed to support that path, including on a phone.",
     steps: [
       {
         stage: "Find the menu",
-        friction: "Customers want to see café drinks and prices before visiting or ordering, so the menu needs its own findable page.",
+        friction: "Customers may want to see café drinks and prices before visiting or ordering, so the menu needed its own findable page.",
         change: "Added a dedicated café menu page, linked from the main navigation, and supported search discoverability.",
         intent: "Bring customers who are already interested to the information they need.",
       },
       {
         stage: "Compare drinks and prices",
-        friction: "Detailed menu images are hard to read on a small screen.",
+        friction: "Detailed menu images could be hard to read on a small screen.",
         change: "Organized the menus into clear categories, with descriptive image alternatives and links to view each menu at full size.",
         intent: "Make it easy to choose a drink and check the price from a phone.",
       },

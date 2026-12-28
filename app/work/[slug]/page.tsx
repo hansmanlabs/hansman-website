@@ -44,17 +44,6 @@ function CaptureFigure({ capture, mobile = false }: { capture: Capture; mobile?:
   );
 }
 
-function ResultList({ title, items }: { title: string; items: string[] }) {
-  return (
-    <>
-      <h3 className="text-lg font-semibold tracking-[-0.015em]">{title}</h3>
-      <ul className="mt-3 list-disc space-y-2 pl-5">
-        {items.map((item) => <li key={item}>{item}</li>)}
-      </ul>
-    </>
-  );
-}
-
 export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params;
   const project = getCaseStudy(slug);
@@ -95,13 +84,14 @@ export default async function CaseStudyPage({ params }: Props) {
           </section>
 
           <section aria-labelledby="steps" className="mt-16 md:mt-24">
-            <h2 id="steps" className="text-headline font-semibold text-balance">Where shoppers get stuck, and what I changed.</h2>
+            <h2 id="steps" className="text-headline font-semibold text-balance">Friction points, and what I changed.</h2>
+            <p className="mt-4 max-w-[65ch] text-muted">Each friction point is a problem the work was designed to address, not a finding from customer research.</p>
             <ol className="mt-8 grid gap-5">
               {project.steps.map((step) => (
                 <li key={step.stage} className="rounded-card border border-line bg-white/65 p-6 sm:p-7">
                   <h3 className="text-lg font-semibold tracking-[-0.015em]">{step.stage}</h3>
                   <dl className="mt-4 grid gap-5 text-[0.9375rem] leading-relaxed md:grid-cols-3 md:gap-8">
-                    <div><dt className="font-medium">Friction</dt><dd className="mt-1 text-muted">{step.friction}</dd></div>
+                    <div><dt className="font-medium">Designed to address</dt><dd className="mt-1 text-muted">{step.friction}</dd></div>
                     <div><dt className="font-medium">What I changed</dt><dd className="mt-1 text-muted">{step.change}</dd></div>
                     <div><dt className="font-medium">Intended effect</dt><dd className="mt-1 text-muted">{step.intent}</dd></div>
                   </dl>
@@ -111,6 +101,11 @@ export default async function CaseStudyPage({ params }: Props) {
             {project.ongoing && (
               <p className="mt-6 max-w-[75ch] text-muted">
                 <span className="font-medium text-ink">Ongoing optimization:</span> {project.ongoing.join(" · ")}
+              </p>
+            )}
+            {project.monitoring && (
+              <p className="mt-3 max-w-[75ch] text-muted">
+                <span className="font-medium text-ink">Order monitoring:</span> {project.monitoring}
               </p>
             )}
           </section>
@@ -157,8 +152,10 @@ export default async function CaseStudyPage({ params }: Props) {
             <h2 id="results" className="text-headline font-semibold">Results and intent.</h2>
             <div className="mt-7 grid gap-8 md:grid-cols-2 md:gap-12">
               <div>
-                <ResultList title="Verified" items={project.verified} />
-                {project.reported && <div className="mt-7"><ResultList title="Reported" items={project.reported} /></div>}
+                <h3 className="text-lg font-semibold tracking-[-0.015em]">Verified</h3>
+                <ul className="mt-3 list-disc space-y-2 pl-5">
+                  {project.verified.map((item) => <li key={item}>{item}</li>)}
+                </ul>
               </div>
               <div>
                 <h3 className="text-lg font-semibold tracking-[-0.015em]">Intended business impact</h3>
